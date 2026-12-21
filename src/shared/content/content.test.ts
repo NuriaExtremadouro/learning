@@ -1,0 +1,58 @@
+// Safety net for content authoring: run `npm run test` after editing files in `content/`.
+import { describe, expect, it } from 'vitest'
+import { courseEntries, getMarkdown, grammarTopics, tags, vocabularyWords, wordSets } from '.'
+
+function duplicates(ids: string[]): string[] {
+  return ids.filter((id, index) => ids.indexOf(id) !== index)
+}
+
+describe('content', () => {
+  it('has unique ids in every list', () => {
+    expect(duplicates(grammarTopics.map((item) => item.id))).toEqual([])
+    expect(duplicates(tags.map((item) => item.id))).toEqual([])
+    expect(duplicates(vocabularyWords.map((item) => item.id))).toEqual([])
+    expect(duplicates(wordSets.map((item) => item.id))).toEqual([])
+    expect(duplicates(courseEntries.map((item) => item.id))).toEqual([])
+    for (const set of wordSets) {
+      expect(duplicates(set.words.map((word) => word.id)), `word set "${set.id}"`).toEqual([])
+    }
+  })
+
+  it('has a Spanish markdown file for every grammar topic', () => {
+    for (const topic of grammarTopics) {
+      expect(getMarkdown('grammar/topics', topic.id), `content/grammar/topics/${topic.id}/es.md`).toBeTruthy()
+    }
+  })
+
+  it('has a Spanish markdown file for every grammar lesson in the Course', () => {
+    for (const entry of courseEntries.filter((item) => item.type === 'grammar-lesson')) {
+      expect(getMarkdown('course/lessons', entry.id), `content/course/lessons/${entry.id}/es.md`).toBeTruthy()
+    }
+  })
+
+  it('points every Course vocabulary entry to an existing word set', () => {
+    const setIds = new Set(wordSets.map((set) => set.id))
+    for (const entry of courseEntries) {
+      if (entry.type === 'grammar-lesson') continue
+      expect(setIds.has(entry.wordSetId), `entry "${entry.id}" uses unknown word set "${entry.wordSetId}"`).toBe(true)
+    }
+  })
+
+  it('uses only tags defined in tags.ts and gives every word at least one tag', () => {
+    const tagIds = new Set(tags.map((tag) => tag.id))
+    for (const word of vocabularyWords) {
+      expect(word.tags.length, `word "${word.id}" has no tags`).toBeGreaterThan(0)
+      for (const tag of word.tags) {
+        expect(tagIds.has(tag), `word "${word.id}" uses unknown tag "${tag}"`).toBe(true)
+      }
+    }
+  })
+
+  it('gives every word a Spanish meaning and kana', () => {
+    const allWords = [...vocabularyWords, ...wordSets.flatMap((set) => set.words)]
+    for (const word of allWords) {
+      expect(word.meaning.es.trim(), `word "${word.id}" meaning`).not.toBe('')
+      expect(word.kana.trim(), `word "${word.id}" kana`).not.toBe('')
+    }
+  })
+})

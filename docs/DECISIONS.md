@@ -48,3 +48,22 @@ Plan with a stronger model (Opus 5.5, or Sonnet 5.5 at high effort) because plan
 
 **D13. Naming decisions from the glossary** (Accepted, 2026-12-21)
 Words are learned / not learned; Course entries are completed / not completed; "Study" means only the flashcard mode. Buttons: "Practice unlearned", card back "Learned" / "Needs study". Entry types: `grammar-lesson`, `vocabulary-study`, `vocabulary-practice`. Kanji is optional on a word. One constant language (`es`); UI text is Spanish from a dictionary. Details in `docs/glossary.md`.
+
+**D14. Course completion: the Complete button and the checkbox** (Accepted, 2026-12-21)
+"Complete" at the end of a grammar lesson marks the entry as completed. The checkbox in the Course list also toggles it both ways, so users can skip lessons or flag weak ones.
+
+**D15. Content shape** (Accepted, 2026-12-21)
+Metadata is written in TypeScript (`content/**/*.ts`, each list ending in `satisfies <Type>[]`), and explanations in markdown (`<folder>/<id>/es.md`). Types live in `content/types.ts`.
+- Display order is the array order. Vocabulary groups (level + tag) are computed from `words.ts`, ordered by `tags.ts`.
+- Course: `entries.ts` (ordered, typed by `type`), `wordSets.ts` (own words, referenced by `wordSetId`), `lessons/<id>/es.md`.
+- The UI reads content only through `src/shared/content/`. `content.test.ts` checks ids, markdown files, tags and word sets.
+Why TypeScript: typos and missing fields show in the editor and fail the build.
+
+**D16. Markdown rendering via react-markdown** (Accepted, 2026-12-21)
+It renders without raw HTML, so content stays safe. A custom parser isn't worth it. Example blockquotes keep line breaks via CSS (`white-space: pre-line`), so authors write one line per line.
+
+**D17. oxlint instead of ESLint** (Proposed, 2026-12-21)
+The current Vite template ships oxlint: faster, and it needs almost no config. `npm run lint` works the same. Switch to ESLint only if we need a rule oxlint lacks.
+
+**D18. Japanese fonts via the font stack, not `lang="ja"` on mixed text** (Proposed, 2026-12-21)
+Markdown and titles mix Spanish and Japanese. Marking them `lang="ja"` would make screen readers read Spanish as Japanese. Instead, the font stack lists Japanese fonts (Hiragino, Yu Gothic, Noto Sans JP) before generic sans, so kanji get Japanese glyphs. Pure-Japanese elements (like the 日本語 logo, and later the study cards) do use `lang="ja"`.

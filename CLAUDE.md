@@ -29,11 +29,11 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 ## Conventions
 - TypeScript only; avoid `any`. Function components and hooks.
 - Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `practice`, `drawing`); shared code in `src/shared/`.
-- Content (markdown + data) lives in `content/<section>/`, outside `src/`. Its exact shape is proposed in roadmap step 3 and recorded in `docs/DECISIONS.md`.
+- Content lives in `content/` (TypeScript metadata + markdown bodies; shape in `docs/DECISIONS.md` D15). UI reads it only through `src/shared/content/`. Run `npm run test` after editing content.
 - Mobile-first: every screen must work at 360px wide and with touch.
 - All progress reads/writes go through a small storage layer (`src/shared/db/`). Until step 9 it can be an in-memory implementation behind the same interface, so adding Dexie is a swap, not a rewrite. UI never calls Dexie directly.
 - Languages: content is authored in Spanish only. Keep text language-keyed (e.g. `es`) so English can be added without restructuring, but do not add an i18n library or switcher. UI strings live in one dictionary (`src/shared/i18n/`), never hardcoded in components.
-- Japanese text: set `lang="ja"`, use a font stack that renders kanji well, show kanji larger in study cards.
+- Japanese text: `lang="ja"` only on pure-Japanese elements; mixed text relies on the font stack (D18). Show kanji larger in study cards.
 - Terminology: use the terms in `docs/glossary.md` for UI text, identifiers and specs. If you hit an inconsistent term, flag it instead of picking silently.
 - Small, focused components; add tests for storage logic and non-trivial utilities.
 
@@ -49,11 +49,11 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - The screen works at 360px wide with touch.
 - No hardcoded UI strings; behaviour matches the spec.
 
-## Commands (not scaffolded yet; verify after step 1)
+## Commands
 - `npm run dev` - start dev server
-- `npm run build` - production build
-- `npm run test` - run tests
-- `npm run lint` - lint
+- `npm run build` - type-check (incl. `content/`) + production build
+- `npm run test` - run tests once (`npm run test:watch` to watch)
+- `npm run lint` - lint (oxlint)
 
 ## Docs
 - `docs/specs/` - one behaviour spec per feature (read on demand)
@@ -61,10 +61,10 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - `docs/DECISIONS.md` - decision log
 
 ## Roadmap
-- [ ] 1. Scaffold Vite + React + TS, Tailwind, router
-- [ ] 2. Create the three sections (Grammar, Vocabulary, Course) with navigation
-- [ ] 3. Create content folders with sample files: [sections-content](docs/specs/sections-content.md)
-- [ ] 4. Grammar section: [grammar-section](docs/specs/grammar-section.md)
+- [x] 1. Scaffold Vite + React + TS, Tailwind, router
+- [x] 2. Create the three sections (Grammar, Vocabulary, Course) with navigation
+- [x] 3. Create content folders with sample files: [sections-content](docs/specs/sections-content.md)
+- [x] 4. Grammar section: [grammar-section](docs/specs/grammar-section.md)
 - [ ] 5. Vocabulary section: [vocabulary-section](docs/specs/vocabulary-section.md)
 - [ ] 6. Course section: [course-section](docs/specs/course-section.md)
 - [ ] 7. Vocabulary Study mode: [vocabulary-study](docs/specs/vocabulary-study.md)
