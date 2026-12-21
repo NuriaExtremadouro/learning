@@ -25,4 +25,5 @@ export default [
   { id: 'medicine', title: { es: 'Medicina' } },
   { id: 'school', title: { es: 'Escuela' } },
   { id: 'counters', title: { es: 'Contadores' } },
+  { id: 'countries', title: { es: 'Países y regiones' } },
 ] satisfies Tag[]
