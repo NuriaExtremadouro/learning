@@ -22,7 +22,7 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 - Zustand for state, React Router for routing
 - Canvas + Pointer Events for drawing
 - Vitest + Testing Library for tests
-- Hosting: static host (Cloudflare Pages / Netlify / Vercel)
+- Hosting: GitHub Pages at `https://nuriaextremadouro.github.io/learning/`, deployed by GitHub Actions on every push to `main` (D24)
 
 Do not add dependencies or switch tools without discussing it first. Prefer the simplest option.
 
@@ -31,6 +31,7 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `practice`, `drawing`); shared code in `src/shared/`.
 - Content lives in `content/` (TypeScript metadata + markdown bodies; shape in `docs/DECISIONS.md` D15). UI reads it only through `src/shared/content/`. Run `npm run test` after editing content.
 - Mobile-first: every screen must work at 360px wide and with touch.
+- The app runs under the `/learning/` base path: navigate with the router (`/course`, `/vocabulary/...`) and never hardcode `/learning/`; asset URLs come from Vite.
 - All progress reads/writes go through the storage layer (`src/shared/db/`, D19/D22): components use its hooks; only `dexieRepository.ts` touches Dexie. Schema changes need a new Dexie version, never an edit to version 1.
 - Languages: content is authored in Spanish only. Keep text language-keyed (e.g. `es`) so English can be added without restructuring, but do not add an i18n library or switcher. UI strings live in one dictionary (`src/shared/i18n/`), never hardcoded in components.
 - Japanese text: `lang="ja"` only on pure-Japanese elements; mixed text relies on the font stack (D18). Show kanji larger in study cards.
@@ -42,7 +43,7 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - If a spec is ambiguous or contradicts another doc, ask instead of guessing.
 - Record important tech/design decisions in `docs/DECISIONS.md` (date, decision, reason).
 - Explain non-obvious choices briefly; this project is for learning.
-- Git: `origin` is the personal repo `NuriaExtremadouro/learning`. A `pre-push` hook refuses any other URL. Commit and push only when asked. Never change the remote or the hook.
+- Git: `origin` is the public repo `NuriaExtremadouro/learning`. A `pre-push` hook refuses any other URL. Never commit personal data, machine paths or work-related information. Commit and push only when asked. Never change the remote or the hook.
 
 ## Definition of done
 - `npm run build`, `npm run lint` and `npm run test` pass.
@@ -72,4 +73,4 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - [x] 8. Vocabulary Practice mode: [vocabulary-practice](docs/specs/vocabulary-practice.md)
 - [x] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8
 - [x] 10. PWA install + offline caching
-- [ ] 11. Deploy (only when ready; confirm the target is a personal account). The host needs an SPA fallback (all routes serve `index.html`).
+- [x] 11. Deploy to GitHub Pages (`404.html` fallback for deep links)

@@ -37,8 +37,8 @@ To get something functional first. To limit rework: all progress access goes thr
 
 ## Process
 
-**D10. Git: local repo with a personal GitHub remote, pushes guarded** (Accepted, 2026-12-21)
-`origin` is `github.com/NuriaExtremadouro/learning`. A `pre-push` hook (in `.git/hooks`, not versioned) refuses a push to any other URL. Commits and pushes happen only when asked.
+**D10. Git: personal GitHub remote, pushes guarded** (Accepted, 2026-12-21)
+`origin` is the public repo `github.com/NuriaExtremadouro/learning`. Commits use the GitHub noreply email (set in this repo's git config). A `pre-push` hook (in `.git/hooks`, not versioned) refuses a push to any other URL. Commits and pushes happen only when asked.
 
 **D11. Docs layout** (Accepted, 2026-12-21)
 `CLAUDE.md` holds only what every session needs (goals, stack, conventions, rules, roadmap checklist). Per-feature behaviour lives in `docs/specs/` and is read on demand. Terms in `docs/glossary.md`. This file is the decision log.
@@ -96,3 +96,9 @@ Resolves the open question in D19.
 - Updates install automatically and apply on the next visit (no prompt).
 - Icons are generated at build time from `public/favicon.svg` (`pwa-assets.config.ts`). Replace that SVG to change the icon.
 - The plugin is skipped in tests. Test the PWA with `npm run build && npm run preview`.
+
+**D24. Hosting: GitHub Pages** (Accepted, 2026-12-21)
+- Free with no usage limits that would take a small static site down; requires the repo to be public.
+- Served from `/learning/`: Vite `base`, the router `basename` (from `import.meta.env.BASE_URL`) and the PWA `start_url`/`scope`/`navigateFallback` all use it.
+- GitHub Pages has no rewrites, so the build copies `index.html` to `404.html`: deep links load the app (with a 404 status on the very first load), then the service worker serves every route.
+- `.github/workflows/deploy.yml` runs lint, tests and build, then deploys, on every push to `main`.
