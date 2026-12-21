@@ -3,7 +3,7 @@ import type { VocabularyWord } from '../../../content/types'
 import { getVocabularyGroup } from '../../shared/content'
 import { useProgressActions, useWordLearned } from '../../shared/db'
 import { localize, t } from '../../shared/i18n'
-import { LevelBadge, PageHeader, Placeholder, SoonActions, StateCheckbox } from '../../shared/ui'
+import { ButtonLink, LevelBadge, MessagePage, PageHeader, StateCheckbox } from '../../shared/ui'
 
 const back = { to: '/vocabulary', label: t.vocabulary.backToList }
 
@@ -37,12 +37,9 @@ export function VocabularyGroupPage() {
 
   if (!group) {
     return (
-      <>
-        <PageHeader back={back} />
-        <Placeholder icon="🧐" title={t.vocabulary.notFoundTitle}>
-          {t.vocabulary.notFoundBody}
-        </Placeholder>
-      </>
+      <MessagePage back={back} icon="🧐" title={t.vocabulary.notFoundTitle}>
+        {t.vocabulary.notFoundBody}
+      </MessagePage>
     )
   }
 
@@ -62,15 +59,15 @@ export function VocabularyGroupPage() {
           <WordRow key={word.id} word={word} />
         ))}
       </ul>
-      {/* Study and Practice modes arrive in roadmap steps 7-8. */}
-      <SoonActions
-        actions={[
-          { label: t.vocabulary.study, variant: 'primary' },
-          { label: t.vocabulary.practiceAll, variant: 'secondary' },
-          { label: t.vocabulary.practiceUnlearned, variant: 'secondary' },
-        ]}
-        hint={t.vocabulary.modesSoon}
-      />
+      <div className="mt-6 grid gap-3">
+        <ButtonLink to="study">{t.vocabulary.study}</ButtonLink>
+        <ButtonLink to="practice/all" variant="secondary">
+          {t.vocabulary.practiceAll}
+        </ButtonLink>
+        <ButtonLink to="practice/unlearned" variant="secondary">
+          {t.vocabulary.practiceUnlearned}
+        </ButtonLink>
+      </div>
     </>
   )
 }

@@ -33,22 +33,12 @@ function EntryRow({ entry }: { entry: CourseEntry }) {
 
   return (
     <li className={`flex items-center gap-1 rounded-2xl p-2 shadow-soft transition-colors ${completed ? 'bg-mint-100' : 'bg-surface'}`}>
-      {entry.type === 'grammar-lesson' ? (
-        <Link to={`/course/${entry.id}`} className={`${rowAction} hover:bg-coral-50/70`}>
-          {content}
-          <span aria-hidden="true" className="text-xl text-coral-300">
-            ›
-          </span>
-        </Link>
-      ) : (
-        // Study and Practice modes arrive in roadmap steps 7-8; the button does nothing yet.
-        <button type="button" className={`${rowAction} cursor-default`}>
-          {content}
-          <span className="rounded-full bg-coral-50 px-2 py-0.5 text-xs font-semibold text-coral-700">
-            {t.course.soon}
-          </span>
-        </button>
-      )}
+      <Link to={`/course/${entry.id}`} className={`${rowAction} hover:bg-coral-50/70`}>
+        {content}
+        <span aria-hidden="true" className="text-xl text-coral-300">
+          ›
+        </span>
+      </Link>
       <StateCheckbox
         checked={completed}
         onChange={(checked) => setEntryCompleted(entry.id, checked)}

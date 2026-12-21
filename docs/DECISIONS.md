@@ -71,3 +71,16 @@ Markdown and titles mix Spanish and Japanese. Marking them `lang="ja"` would mak
 **D19. Progress state: Zustand store over a repository interface** (Accepted, 2026-12-21)
 `src/shared/db/progressStore.ts` holds learned words and completed Course entries, keyed by their content ids. Every change is written through a `ProgressRepository` (`load`/`save` of a `ProgressSnapshot`). For now it's in memory, so state survives navigation but not a reload. In step 9, a Dexie repository replaces it via `setProgressRepository`, and the snapshot doubles as the JSON export/import format. Components use only the hooks in `src/shared/db/index.ts`.
 Open for step 7: Course word-set words have their own ids. Should "Learned" in a Course study session share state with the Vocabulary section?
+
+**D20. Study and Practice session behaviour** (Accepted, 2026-12-21)
+- Words are shuffled once when a session starts. "Practice unlearned" picks its words at that moment.
+- "Aprendida" / "Necesito estudiarla" set the word's state to the answer and move to the next card.
+- In the Course, the card buttons store nothing (no shared state with Vocabulary). Finishing any Course entry (lesson, study or practice) marks it as completed.
+- One `StudySession` and one `PracticeSession` serve both sections; small page wrappers supply the words, the back link and what finishing does.
+Resolves the open question in D19.
+
+**D21. Drawing canvas** (Accepted, 2026-12-21)
+- Plain `<canvas>` with Pointer Events (mouse, touch, stylus) and `setPointerCapture`; no library.
+- Fixed 512×512 internal size scaled by CSS, so it stays sharp enough and needs no resize handling.
+- `touch-action: none` stops scrolling while drawing. The grid is a CSS/SVG overlay, so saved drawings are transparent PNGs without it.
+- Drawings exist only during the session (not stored).

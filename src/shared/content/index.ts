@@ -95,11 +95,8 @@ export function getCourseEntries(): CourseEntry[] {
   return courseEntries
 }
 
-/** A Course grammar lesson with its markdown. Undefined for unknown ids and for other entry types. */
-export function getCourseLesson(id: string): (CourseEntry & { type: 'grammar-lesson'; markdown: string }) | undefined {
-  const entry = courseEntries.find((item) => item.id === id)
-  if (!entry || entry.type !== 'grammar-lesson') return undefined
-  return { ...entry, markdown: getMarkdown('course/lessons', id) ?? '' }
+export function getCourseEntry(id: string): CourseEntry | undefined {
+  return courseEntries.find((entry) => entry.id === id)
 }
 
 export function getWordSet(id: string): WordSet | undefined {

@@ -52,11 +52,14 @@ describe('Vocabulary section', () => {
     expect(screen.getByText(/1 de 2 aprendidas/)).toBeInTheDocument()
   })
 
-  it('shows the Study and Practice buttons disabled for now', () => {
+  it('links to the Study and Practice sessions of the group', () => {
     renderRoute('/vocabulary/n5-food')
-    for (const name of ['Estudiar', 'Practicar todo', 'Practicar no aprendidas']) {
-      expect(screen.getByRole('button', { name })).toBeDisabled()
-    }
+    expect(screen.getByRole('link', { name: 'Estudiar' })).toHaveAttribute('href', '/vocabulary/n5-food/study')
+    expect(screen.getByRole('link', { name: 'Practicar todo' })).toHaveAttribute('href', '/vocabulary/n5-food/practice/all')
+    expect(screen.getByRole('link', { name: 'Practicar no aprendidas' })).toHaveAttribute(
+      'href',
+      '/vocabulary/n5-food/practice/unlearned',
+    )
   })
 
   it('shows a friendly message for an unknown group', () => {

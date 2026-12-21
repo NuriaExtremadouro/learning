@@ -1,7 +1,7 @@
 import { useParams } from 'react-router'
 import { getGrammarTopic } from '../../shared/content'
 import { t } from '../../shared/i18n'
-import { Card, LevelBadge, Markdown, PageHeader, Placeholder, SoonActions } from '../../shared/ui'
+import { Card, LevelBadge, Markdown, MessagePage, PageHeader, SoonActions } from '../../shared/ui'
 
 const back = { to: '/grammar', label: t.grammar.backToList }
 
@@ -11,12 +11,9 @@ export function GrammarTopicPage() {
 
   if (!topic) {
     return (
-      <>
-        <PageHeader back={back} />
-        <Placeholder icon="🧐" title={t.grammar.notFoundTitle}>
-          {t.grammar.notFoundBody}
-        </Placeholder>
-      </>
+      <MessagePage back={back} icon="🧐" title={t.grammar.notFoundTitle}>
+        {t.grammar.notFoundBody}
+      </MessagePage>
     )
   }
 

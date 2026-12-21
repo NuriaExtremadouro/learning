@@ -37,11 +37,18 @@ describe('Course section', () => {
 
   it('shows a friendly message for an unknown id', () => {
     renderRoute('/course/unknown')
-    expect(screen.getByText('No encontramos esta lección')).toBeInTheDocument()
+    expect(screen.getByText('No encontramos esta parte del curso')).toBeInTheDocument()
   })
 
-  it('shows a friendly message for entries that are not lessons', () => {
-    renderRoute('/course/presentaciones-estudio')
-    expect(screen.getByText('No encontramos esta lección')).toBeInTheDocument()
+  it('links every entry to its own view, by type', async () => {
+    renderRoute('/course')
+    expect(screen.getByRole('link', { name: /Vocabulario: presentaciones/ })).toHaveAttribute('href', '/course/presentaciones-estudio')
+    await userEvent.click(screen.getByRole('link', { name: /Vocabulario: presentaciones/ }))
+    expect(screen.getByRole('button', { name: 'Girar tarjeta' })).toBeInTheDocument()
+  })
+
+  it('opens a practice entry as a drawing session', () => {
+    renderRoute('/course/presentaciones-practica')
+    expect(screen.getByRole('img', { name: 'Zona de dibujo' })).toBeInTheDocument()
   })
 })
