@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from 'react-router'
 import { CourseEntryPage } from '../features/course/CourseEntryPage'
 import { CourseListPage } from '../features/course/CourseListPage'
+import { DataPage } from '../features/data/DataPage'
 import { GrammarListPage } from '../features/grammar/GrammarListPage'
 import { GrammarTopicPage } from '../features/grammar/GrammarTopicPage'
 import { VocabularyPracticePage } from '../features/practice/VocabularyPracticePage'
@@ -24,6 +25,7 @@ export const routes: RouteObject[] = [
       { path: 'vocabulary/:groupId/practice/unlearned', element: <VocabularyPracticePage key="unlearned" mode="unlearned" /> },
       { path: 'grammar', element: <GrammarListPage /> },
       { path: 'grammar/:topicId', element: <GrammarTopicPage /> },
+      { path: 'data', element: <DataPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

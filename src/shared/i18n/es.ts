@@ -75,6 +75,27 @@ export const es = {
     allLearnedTitle: '¡Enhorabuena!',
     allLearnedBody: 'Ya has aprendido todas las palabras de este grupo.',
   },
+  data: {
+    title: 'Tus datos',
+    intro: 'Tu progreso se guarda solo en este navegador, en este dispositivo.',
+    summaryTitle: 'Tu progreso',
+    learnedWords: (n: number) => (n === 1 ? '1 palabra aprendida' : `${n} palabras aprendidas`),
+    completedEntries: (n: number) => (n === 1 ? '1 parte del curso completada' : `${n} partes del curso completadas`),
+    backupTitle: 'Copia de seguridad',
+    backupBody:
+      'Descarga una copia para no perder tu progreso si el navegador borra los datos, o para pasarlo a otro dispositivo.',
+    download: 'Descargar copia',
+    upload: 'Cargar copia',
+    confirmReplace: 'Cargar esta copia sustituirá tu progreso actual por el de la copia. ¿Quieres continuar?',
+    imported: 'Copia cargada. Tu progreso se ha actualizado.',
+    downloaded: 'Copia descargada.',
+    errors: {
+      'not-json': 'Este archivo no es una copia válida.',
+      'not-a-backup': 'Este archivo no es una copia de seguridad de esta app.',
+      'newer-version': 'Esta copia es de una versión más nueva de la app. Actualiza la app e inténtalo de nuevo.',
+      unreadable: 'No hemos podido leer el archivo.',
+    },
+  },
   notFound: {
     title: 'Página no encontrada',
     body: 'Esta página no existe.',

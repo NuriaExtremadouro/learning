@@ -1,4 +1,4 @@
-/** Everything the app remembers about the user. Also the shape for JSON export/import (step 9). */
+/** Everything the app remembers about the user. Also what backups contain. */
 export type ProgressSnapshot = {
   /** Vocabulary word ids marked as learned. */
   learnedWords: string[]
@@ -6,7 +6,7 @@ export type ProgressSnapshot = {
   completedEntries: string[]
 }
 
-/** Where progress is kept. In-memory for now; a Dexie (IndexedDB) version replaces it in step 9. */
+/** Where progress is kept: Dexie (IndexedDB) in the app, in-memory in tests. */
 export type ProgressRepository = {
   load(): Promise<ProgressSnapshot>
   save(snapshot: ProgressSnapshot): Promise<void>

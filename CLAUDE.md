@@ -31,7 +31,7 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `practice`, `drawing`); shared code in `src/shared/`.
 - Content lives in `content/` (TypeScript metadata + markdown bodies; shape in `docs/DECISIONS.md` D15). UI reads it only through `src/shared/content/`. Run `npm run test` after editing content.
 - Mobile-first: every screen must work at 360px wide and with touch.
-- All progress reads/writes go through a small storage layer (`src/shared/db/`). Until step 9 it can be an in-memory implementation behind the same interface, so adding Dexie is a swap, not a rewrite. UI never calls Dexie directly.
+- All progress reads/writes go through the storage layer (`src/shared/db/`, D19/D22): components use its hooks; only `dexieRepository.ts` touches Dexie. Schema changes need a new Dexie version, never an edit to version 1.
 - Languages: content is authored in Spanish only. Keep text language-keyed (e.g. `es`) so English can be added without restructuring, but do not add an i18n library or switcher. UI strings live in one dictionary (`src/shared/i18n/`), never hardcoded in components.
 - Japanese text: `lang="ja"` only on pure-Japanese elements; mixed text relies on the font stack (D18). Show kanji larger in study cards.
 - Terminology: use the terms in `docs/glossary.md` for UI text, identifiers and specs. If you hit an inconsistent term, flag it instead of picking silently.
@@ -54,6 +54,7 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - `npm run build` - type-check (incl. `content/`) + production build
 - `npm run test` - run tests once (`npm run test:watch` to watch)
 - `npm run lint` - lint (oxlint)
+- `npm run preview` - serve the production build (the only way to test the PWA/offline; the service worker is off in dev)
 
 ## Docs
 - `docs/specs/` - one behaviour spec per feature (read on demand)
@@ -69,6 +70,6 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - [x] 6. Course section: [course-section](docs/specs/course-section.md)
 - [x] 7. Vocabulary Study mode: [vocabulary-study](docs/specs/vocabulary-study.md)
 - [x] 8. Vocabulary Practice mode: [vocabulary-practice](docs/specs/vocabulary-practice.md)
-- [ ] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8
-- [ ] 10. PWA install + offline caching
-- [ ] 11. Deploy (only when ready; confirm the target is a personal account)
+- [x] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8
+- [x] 10. PWA install + offline caching
+- [ ] 11. Deploy (only when ready; confirm the target is a personal account). The host needs an SPA fallback (all routes serve `index.html`).

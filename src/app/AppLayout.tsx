@@ -18,23 +18,37 @@ export function AppLayout() {
             </span>
             <span>{t.appName}</span>
           </Link>
-          {/* Desktop: sections in the top bar */}
-          <nav aria-label={t.common.sectionsNav} className="hidden gap-1 md:flex">
-            {sections.map((section) => (
-              <NavLink
-                key={section.to}
-                to={section.to}
-                className={({ isActive }) =>
-                  `flex min-h-11 items-center gap-2 rounded-xl px-3 font-medium transition-colors ${
-                    isActive ? 'bg-coral-100 text-coral-700' : 'text-ink-soft hover:bg-coral-50'
-                  }`
-                }
-              >
-                <span aria-hidden="true">{section.icon}</span>
-                {section.label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="flex items-center gap-1">
+            {/* Desktop: sections in the top bar */}
+            <nav aria-label={t.common.sectionsNav} className="hidden gap-1 md:flex">
+              {sections.map((section) => (
+                <NavLink
+                  key={section.to}
+                  to={section.to}
+                  className={({ isActive }) =>
+                    `flex min-h-11 items-center gap-2 rounded-xl px-3 font-medium transition-colors ${
+                      isActive ? 'bg-coral-100 text-coral-700' : 'text-ink-soft hover:bg-coral-50'
+                    }`
+                  }
+                >
+                  <span aria-hidden="true">{section.icon}</span>
+                  {section.label}
+                </NavLink>
+              ))}
+            </nav>
+            <NavLink
+              to="/data"
+              aria-label={t.data.title}
+              title={t.data.title}
+              className={({ isActive }) =>
+                `flex size-11 items-center justify-center rounded-xl text-xl transition-colors ${
+                  isActive ? 'bg-coral-100' : 'hover:bg-coral-50'
+                }`
+              }
+            >
+              <span aria-hidden="true">💾</span>
+            </NavLink>
+          </div>
         </div>
       </header>
 

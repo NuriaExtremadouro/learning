@@ -84,3 +84,15 @@ Resolves the open question in D19.
 - Fixed 512×512 internal size scaled by CSS, so it stays sharp enough and needs no resize handling.
 - `touch-action: none` stops scrolling while drawing. The grid is a CSS/SVG overlay, so saved drawings are transparent PNGs without it.
 - Drawings exist only during the session (not stored).
+
+**D22. Saved progress and backups** (Accepted, 2026-12-21)
+- `dexieRepository.ts` keeps progress in IndexedDB: one table per kind (learned words, completed entries), one row per id. Each save rewrites both tables in one transaction (the data is small).
+- Progress loads before the first render. If IndexedDB is unavailable, the app falls back to in-memory (works, doesn't save). It asks the browser for persistent storage (best effort).
+- Backups live on a "Tus datos" page (top-bar icon): download a versioned JSON (`app`, `version`, `exportedAt`, `progress`); importing validates the file and **replaces** progress after a confirmation. Invalid files change nothing.
+- Tests use `fake-indexeddb`.
+
+**D23. PWA** (Accepted, 2026-12-21)
+- `vite-plugin-pwa` (generateSW): manifest in `vite.config.ts`, every built file precached, so the whole app works offline. Any route falls back to `index.html`.
+- Updates install automatically and apply on the next visit (no prompt).
+- Icons are generated at build time from `public/favicon.svg` (`pwa-assets.config.ts`). Replace that SVG to change the icon.
+- The plugin is skipped in tests. Test the PWA with `npm run build && npm run preview`.
