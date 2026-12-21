@@ -13,7 +13,7 @@ export function AppLayout() {
       <header className="sticky top-0 z-10 border-b border-line bg-cream/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold">
-            <span lang="ja" className="text-coral-600">
+            <span lang="ja" aria-hidden="true" className="text-coral-600">
               日本語
             </span>
             <span>{t.appName}</span>

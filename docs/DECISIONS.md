@@ -67,3 +67,7 @@ The current Vite template ships oxlint: faster, and it needs almost no config. `
 
 **D18. Japanese fonts via the font stack, not `lang="ja"` on mixed text** (Proposed, 2026-12-21)
 Markdown and titles mix Spanish and Japanese. Marking them `lang="ja"` would make screen readers read Spanish as Japanese. Instead, the font stack lists Japanese fonts (Hiragino, Yu Gothic, Noto Sans JP) before generic sans, so kanji get Japanese glyphs. Pure-Japanese elements (like the 日本語 logo, and later the study cards) do use `lang="ja"`.
+
+**D19. Progress state: Zustand store over a repository interface** (Accepted, 2026-12-21)
+`src/shared/db/progressStore.ts` holds learned words and completed Course entries, keyed by their content ids. Every change is written through a `ProgressRepository` (`load`/`save` of a `ProgressSnapshot`). For now it's in memory, so state survives navigation but not a reload. In step 9, a Dexie repository replaces it via `setProgressRepository`, and the snapshot doubles as the JSON export/import format. Components use only the hooks in `src/shared/db/index.ts`.
+Open for step 7: Course word-set words have their own ids. Should "Learned" in a Course study session share state with the Vocabulary section?

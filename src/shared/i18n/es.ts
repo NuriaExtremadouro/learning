@@ -9,7 +9,6 @@ export const es = {
   common: {
     back: 'Volver',
     sectionsNav: 'Secciones',
-    comingSoon: 'Muy pronto',
     level: (level: string) => `Nivel ${level}`,
   },
   grammar: {
@@ -21,10 +20,33 @@ export const es = {
     backToList: 'Volver a gramática',
   },
   vocabulary: {
-    placeholder: 'Aquí podrás estudiar y practicar listas de palabras por nivel y categoría.',
+    intro: 'Grupos de palabras por nivel y categoría. Marca las que ya sabes.',
+    backToList: 'Volver a vocabulario',
+    learnedCount: (learned: number, total: number) => `${learned}/${total}`,
+    learnedCountLabel: (learned: number, total: number) => `${learned} de ${total} aprendidas`,
+    learned: 'Aprendida',
+    notLearned: 'No aprendida',
+    study: 'Estudiar',
+    practiceAll: 'Practicar todo',
+    practiceUnlearned: 'Practicar no aprendidas',
+    modesSoon: 'El estudio y la práctica llegarán pronto.',
+    notFoundTitle: 'No encontramos este grupo',
+    notFoundBody: 'Puede que el enlace no sea correcto o que el grupo ya no exista.',
   },
   course: {
-    placeholder: 'Aquí encontrarás el curso paso a paso: lecciones, vocabulario y práctica.',
+    intro: 'Tu camino paso a paso: lecciones, vocabulario y práctica.',
+    entryTypes: {
+      'grammar-lesson': 'Lección',
+      'vocabulary-study': 'Estudio de vocabulario',
+      'vocabulary-practice': 'Práctica de vocabulario',
+    },
+    soon: 'Pronto',
+    completed: 'Completada',
+    notCompleted: 'Sin completar',
+    complete: 'Completar',
+    backToList: 'Volver al curso',
+    notFoundTitle: 'No encontramos esta lección',
+    notFoundBody: 'Puede que el enlace no sea correcto o que la lección ya no exista.',
   },
   notFound: {
     title: 'Página no encontrada',

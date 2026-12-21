@@ -1,0 +1,47 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import { renderRoute } from '../../test/renderRoute'
+
+describe('Course section', () => {
+  it('lists entries in order with their type', () => {
+    renderRoute('/course')
+    const items = screen.getAllByRole('listitem').map((item) => item.textContent)
+    expect(items[0]).toContain('Presentarse')
+    expect(items[0]).toContain('Lección')
+    expect(items[1]).toContain('Estudio de vocabulario')
+    expect(items[2]).toContain('Práctica de vocabulario')
+  })
+
+  it('toggles an entry as completed both ways', async () => {
+    renderRoute('/course')
+    const checkbox = screen.getByRole('checkbox', { name: 'Vocabulario: presentaciones' })
+    await userEvent.click(checkbox)
+    expect(checkbox).toBeChecked()
+    expect(screen.getByText('Completada')).toBeInTheDocument()
+    await userEvent.click(checkbox)
+    expect(checkbox).not.toBeChecked()
+    expect(screen.queryByText('Completada')).not.toBeInTheDocument()
+  })
+
+  it('opens a lesson, completes it and returns to the list', async () => {
+    const router = renderRoute('/course')
+    await userEvent.click(screen.getByRole('link', { name: /Presentarse/ }))
+    expect(router.state.location.pathname).toBe('/course/presentarse')
+    expect(screen.getByRole('heading', { level: 1, name: 'Presentarse' })).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Completar' }))
+    expect(router.state.location.pathname).toBe('/course')
+    expect(screen.getByRole('checkbox', { name: 'Presentarse' })).toBeChecked()
+  })
+
+  it('shows a friendly message for an unknown id', () => {
+    renderRoute('/course/unknown')
+    expect(screen.getByText('No encontramos esta lección')).toBeInTheDocument()
+  })
+
+  it('shows a friendly message for entries that are not lessons', () => {
+    renderRoute('/course/presentaciones-estudio')
+    expect(screen.getByText('No encontramos esta lección')).toBeInTheDocument()
+  })
+})

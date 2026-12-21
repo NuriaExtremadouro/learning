@@ -65,8 +65,8 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - [x] 2. Create the three sections (Grammar, Vocabulary, Course) with navigation
 - [x] 3. Create content folders with sample files: [sections-content](docs/specs/sections-content.md)
 - [x] 4. Grammar section: [grammar-section](docs/specs/grammar-section.md)
-- [ ] 5. Vocabulary section: [vocabulary-section](docs/specs/vocabulary-section.md)
-- [ ] 6. Course section: [course-section](docs/specs/course-section.md)
+- [x] 5. Vocabulary section: [vocabulary-section](docs/specs/vocabulary-section.md)
+- [x] 6. Course section: [course-section](docs/specs/course-section.md)
 - [ ] 7. Vocabulary Study mode: [vocabulary-study](docs/specs/vocabulary-study.md)
 - [ ] 8. Vocabulary Practice mode: [vocabulary-practice](docs/specs/vocabulary-practice.md)
 - [ ] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8

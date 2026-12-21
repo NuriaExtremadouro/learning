@@ -83,10 +83,23 @@ export function getVocabularyGroups(
   })).filter((group) => group.items.length > 0)
 }
 
+export function getVocabularyGroup(id: string): VocabularyGroup | undefined {
+  return getVocabularyGroups()
+    .flatMap((group) => group.items)
+    .find((group) => group.id === id)
+}
+
 // Course
 
 export function getCourseEntries(): CourseEntry[] {
   return courseEntries
+}
+
+/** A Course grammar lesson with its markdown. Undefined for unknown ids and for other entry types. */
+export function getCourseLesson(id: string): (CourseEntry & { type: 'grammar-lesson'; markdown: string }) | undefined {
+  const entry = courseEntries.find((item) => item.id === id)
+  if (!entry || entry.type !== 'grammar-lesson') return undefined
+  return { ...entry, markdown: getMarkdown('course/lessons', id) ?? '' }
 }
 
 export function getWordSet(id: string): WordSet | undefined {
