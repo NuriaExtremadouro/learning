@@ -1,0 +1,74 @@
+# Japanese Learning App
+
+A Japanese study app (grammar, vocabulary, a guided course, free-hand writing practice), built from scratch with Claude's help as an AI-workflow learning project. Code lives in this folder.
+
+## Goals
+- Three sections: Grammar (reference), Vocabulary (large word groups), Course (guided path mixing grammar and small hand-picked word sets).
+- Practice writing vocabulary by free hand-drawing on a canvas (touch, mouse, stylus). The user judges their own writing.
+- Remember what the user has learned (vocabulary words) and completed (Course entries).
+- Works on desktop and mobile; installable as a PWA. Offline support is nice-to-have, not a blocker.
+
+## Non-goals
+- No backend, accounts or login. All data stays in the browser.
+- No Figma designs. UI is designed in code, mobile-first.
+- No stroke detection or handwriting recognition. Not a kanji-teaching app.
+- No language switcher or English content yet (see Conventions > Languages).
+
+## Tech stack (decided)
+- Vite + React + TypeScript (strict mode)
+- vite-plugin-pwa (manifest + service worker)
+- Dexie (IndexedDB) for persistence
+- Tailwind CSS for styling
+- Zustand for state, React Router for routing
+- Canvas + Pointer Events for drawing
+- Vitest + Testing Library for tests
+- Hosting: static host (Cloudflare Pages / Netlify / Vercel)
+
+Do not add dependencies or switch tools without discussing it first. Prefer the simplest option.
+
+## Conventions
+- TypeScript only; avoid `any`. Function components and hooks.
+- Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `practice`, `drawing`); shared code in `src/shared/`.
+- Content (markdown + data) lives in `content/<section>/`, outside `src/`. Its exact shape is proposed in roadmap step 3 and recorded in `docs/DECISIONS.md`.
+- Mobile-first: every screen must work at 360px wide and with touch.
+- All progress reads/writes go through a small storage layer (`src/shared/db/`). Until step 9 it can be an in-memory implementation behind the same interface, so adding Dexie is a swap, not a rewrite. UI never calls Dexie directly.
+- Languages: content is authored in Spanish only. Keep text language-keyed (e.g. `es`) so English can be added without restructuring, but do not add an i18n library or switcher. UI strings live in one dictionary (`src/shared/i18n/`), never hardcoded in components.
+- Japanese text: set `lang="ja"`, use a font stack that renders kanji well, show kanji larger in study cards.
+- Terminology: use the terms in `docs/glossary.md` for UI text, identifiers and specs. If you hit an inconsistent term, flag it instead of picking silently.
+- Small, focused components; add tests for storage logic and non-trivial utilities.
+
+## Working agreements
+- Before working on a roadmap step, read its spec in `docs/specs/` (only that one). Propose a short plan and wait for approval before large changes.
+- If a spec is ambiguous or contradicts another doc, ask instead of guessing.
+- Record important tech/design decisions in `docs/DECISIONS.md` (date, decision, reason).
+- Explain non-obvious choices briefly; this project is for learning.
+- Git: `origin` is the personal repo `NuriaExtremadouro/learning`. A `pre-push` hook refuses any other URL. Commit and push only when asked. Never change the remote or the hook.
+
+## Definition of done
+- `npm run build`, `npm run lint` and `npm run test` pass.
+- The screen works at 360px wide with touch.
+- No hardcoded UI strings; behaviour matches the spec.
+
+## Commands (not scaffolded yet; verify after step 1)
+- `npm run dev` - start dev server
+- `npm run build` - production build
+- `npm run test` - run tests
+- `npm run lint` - lint
+
+## Docs
+- `docs/specs/` - one behaviour spec per feature (read on demand)
+- `docs/glossary.md` - agreed terms and open naming decisions
+- `docs/DECISIONS.md` - decision log
+
+## Roadmap
+- [ ] 1. Scaffold Vite + React + TS, Tailwind, router
+- [ ] 2. Create the three sections (Grammar, Vocabulary, Course) with navigation
+- [ ] 3. Create content folders with sample files: [sections-content](docs/specs/sections-content.md)
+- [ ] 4. Grammar section: [grammar-section](docs/specs/grammar-section.md)
+- [ ] 5. Vocabulary section: [vocabulary-section](docs/specs/vocabulary-section.md)
+- [ ] 6. Course section: [course-section](docs/specs/course-section.md)
+- [ ] 7. Vocabulary Study mode: [vocabulary-study](docs/specs/vocabulary-study.md)
+- [ ] 8. Vocabulary Practice mode: [vocabulary-practice](docs/specs/vocabulary-practice.md)
+- [ ] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8
+- [ ] 10. PWA install + offline caching
+- [ ] 11. Deploy (only when ready; confirm the target is a personal account)
