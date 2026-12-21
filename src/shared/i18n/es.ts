@@ -12,7 +12,7 @@ export const es = {
     level: (level: string) => `Nivel ${level}`,
   },
   grammar: {
-    intro: 'Consulta las explicaciones por nivel siempre que lo necesites.',
+    intro: 'Consulta las explicaciones por nivel siempre que lo necesites. Nota: esta sección está en desarrollo.',
     practice: 'Practicar',
     practiceSoon: 'La práctica de gramática llegará pronto.',
     notFoundTitle: 'No encontramos este tema',
@@ -20,7 +20,7 @@ export const es = {
     backToList: 'Volver a gramática',
   },
   vocabulary: {
-    intro: 'Grupos de palabras por nivel y categoría. Marca las que ya sabes.',
+    intro: 'Grupos de palabras por nivel y categoría. Marca las que ya sabes. Nota: esta sección está en desarollo.',
     backToList: 'Volver a vocabulario',
     backToGroup: 'Volver al grupo',
     learnedCount: (learned: number, total: number) => `${learned}/${total}`,
@@ -34,7 +34,7 @@ export const es = {
     notFoundBody: 'Puede que el enlace no sea correcto o que el grupo ya no exista.',
   },
   course: {
-    intro: 'Tu camino paso a paso: lecciones, vocabulario y práctica.',
+    intro: 'Tu camino paso a paso: lecciones, vocabulario y práctica. Nota: esta sección está en desarrollo.',
     entryTypes: {
       'grammar-lesson': 'Lección',
       'vocabulary-study': 'Estudio de vocabulario',
