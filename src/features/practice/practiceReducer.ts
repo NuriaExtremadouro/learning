@@ -1,21 +1,3 @@
-export type Preview = { id: number; src: string }
-
-export type PracticeState = {
-  /** Position in the (shuffled) word list. */
-  index: number
-  phase: 'drawing' | 'revealed'
-  /** Characters drawn for the current word, in order. */
-  previews: Preview[]
-  nextId: number
-}
-
-export type PracticeAction =
-  | { type: 'drawNext'; src: string }
-  | { type: 'deletePreview'; id: number }
-  /** `pendingSrc`: what is still on the canvas, kept as the last character. */
-  | { type: 'done'; pendingSrc?: string }
-  | { type: 'nextWord' }
-
 export const initialPracticeState: PracticeState = { index: 0, phase: 'drawing', previews: [], nextId: 1 }
 
 function addPreview(state: PracticeState, src: string): PracticeState {

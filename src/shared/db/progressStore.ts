@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { createInMemoryRepository, type ProgressRepository, type ProgressSnapshot } from './progressRepository'
+import { createInMemoryRepository } from './progressRepository'
 
 type IdSet = Record<string, true>
 

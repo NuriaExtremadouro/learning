@@ -1,5 +1,3 @@
-import type { WordSet } from '../types'
-
 // Small hand-picked sets used by Course entries (`wordSetId`).
 // They define their own words; they don't reference the Vocabulary section.
 export default [

@@ -102,5 +102,3 @@ export const es = {
     home: 'Ir al curso',
   },
 }
-
-export type Messages = typeof es

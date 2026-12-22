@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { backupFileName, createBackup, parseBackup } from './backup'
+import { backupFileName, createBackup, parseBackup } from '../backup'
 
 const progress = { learnedWords: ['mizu'], completedEntries: ['presentarse'] }
 const date = new Date('2026-12-21T10:00:00Z')

@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createBackup, useProgressStore } from '../../shared/db'
-import { renderRoute } from '../../test/renderRoute'
+import { createBackup, useProgressStore } from '../../../shared/db'
+import { renderRoute } from '../../../test/renderRoute'
 
 const progress = () => useProgressStore.getState()
 

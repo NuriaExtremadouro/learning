@@ -1,5 +1,4 @@
 import { useParams } from 'react-router'
-import type { VocabularyWord } from '../../../content/types'
 import { getVocabularyGroup } from '../../shared/content'
 import { useProgressActions, useWordLearned } from '../../shared/db'
 import { localize, t } from '../../shared/i18n'

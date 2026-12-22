@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LINE_WIDTH, MIN_DISTANCE, startStroke, widthFor, type StrokeSample } from './strokeSmoothing'
+import { LINE_WIDTH, MIN_DISTANCE, startStroke, widthFor } from '../strokeSmoothing'
 
 const sample = (x: number, y: number, pressure = 0.5, pointerType = 'touch'): StrokeSample => ({
   x,

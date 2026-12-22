@@ -1,5 +1,4 @@
-import type { LocalizedText } from '../../../content/types'
-import { es, type Messages } from './es'
+import { es } from './es'
 
 /** The only language for now (docs/DECISIONS.md D7, D8). */
 export const LANG: keyof LocalizedText = 'es'

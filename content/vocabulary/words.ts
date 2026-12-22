@@ -1,5 +1,3 @@
-import type { VocabularyWord } from '../types'
-
 // Vocabulary groups (level + tag) are computed from these words.
 // `kanji` is optional: leave it out for words written only in kana.
 export default [

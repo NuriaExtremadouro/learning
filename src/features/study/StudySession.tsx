@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { Word } from '../../../content/types'
 import { localize, t } from '../../shared/i18n'
 import { Button, Card, JapaneseWord, SessionHeader, useFocusAfterChange } from '../../shared/ui'
 import { shuffle } from '../../shared/utils/shuffle'

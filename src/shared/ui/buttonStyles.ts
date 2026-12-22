@@ -1,5 +1,3 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
-
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-coral-600 text-white hover:bg-coral-700 shadow-soft',
   secondary: 'bg-surface text-coral-700 border border-coral-100 hover:bg-coral-50',

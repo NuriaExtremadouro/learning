@@ -1,4 +1,3 @@
-import type { Word } from '../../../content/types'
 
 /** Kanji large (strokes readable) with kana below; kana large when the word has no kanji. */
 export function JapaneseWord({ word }: { word: Word }) {

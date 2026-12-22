@@ -1,10 +1,9 @@
 import { useReducer, useRef, useState } from 'react'
-import type { Word } from '../../../content/types'
 import { localize, t } from '../../shared/i18n'
 import { Button, Card, JapaneseWord, SessionHeader, useFocusAfterChange } from '../../shared/ui'
 import { shuffle } from '../../shared/utils/shuffle'
 import { CharacterTile } from '../drawing/CharacterTile'
-import { DrawingCanvas, type DrawingCanvasHandle } from '../drawing/DrawingCanvas'
+import { DrawingCanvas } from '../drawing/DrawingCanvas'
 import { initialPracticeState, practiceReducer } from './practiceReducer'
 
 type PracticeSessionProps = {

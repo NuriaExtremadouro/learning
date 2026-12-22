@@ -1,5 +1,3 @@
-import type { GrammarTopic } from '../types'
-
 // Display order = array order (within each level).
 // Each topic needs a markdown file at `topics/<id>/es.md`.
 export default [

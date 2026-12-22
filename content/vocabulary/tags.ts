@@ -1,5 +1,3 @@
-import type { Tag } from '../types'
-
 // Group order inside each level = array order.
 export default [
   { id: 'greetings', title: { es: 'Saludos' } },

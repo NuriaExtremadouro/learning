@@ -1,23 +1,6 @@
 // Turns raw pointer samples into smooth, curved stroke pieces (no canvas here, so it is easy to test).
 // Pipeline: ignore tiny moves -> stabilize (moving average) -> quadratic curves through midpoints.
 
-export type Point = { x: number; y: number }
-
-/** One pointer reading, already in canvas units. */
-export type StrokeSample = Point & { pressure: number; pointerType: string }
-
-/** A quadratic curve piece to draw with `quadraticCurveTo`. */
-export type StrokeSegment = { from: Point; control: Point; to: Point; width: number }
-
-export type Stroke = {
-  /** The dot drawn on pointer down, so a single tap leaves a mark. */
-  dot: Point & { radius: number }
-  /** Adds a sample; returns the pieces that are ready to draw (often none or one). */
-  add: (sample: StrokeSample) => StrokeSegment[]
-  /** Finishes the stroke exactly where the pointer was lifted. */
-  end: () => StrokeSegment[]
-}
-
 export const LINE_WIDTH = 18
 /** 0-1. Lower = smoother lines that trail a bit more behind the pen; 1 = no smoothing. */
 export const SMOOTHING = 0.35

@@ -1,0 +1,18 @@
+- Before working on a roadmap step, read its spec in `docs/specs/` (only that one). Propose a short plan and wait for approval before large changes.
+- If a spec is ambiguous or contradicts another doc, ask instead of guessing.
+- Record important tech/design decisions in `docs/DECISIONS.md` (date, decision, reason).
+- Explain non-obvious choices briefly.
+  Why: this project is for learning.
+- Git: `origin` is the public repo `NuriaExtremadouro/learning`. A `pre-push` hook refuses any other URL.
+- Never change the remote or the hook.
+- Never commit personal, sensitive or security-related data.
+- Don't commit or push unless asked.
+- Ask before adding or switching dependencies. Prefer the simplest option.
+- Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `practice`, `drawing`).
+- Shared code in `src/shared/`.
+- Content lives in `content/` (TypeScript metadata + markdown bodies; shape in `docs/DECISIONS.md` D15).
+- UI reads content only through `src/shared/content/`.
+- Use `docs/glossary.md` terms. Flag inconsistent terms instead of picking silently.
+- Check `docs/DECISIONS.md` before changing tech or design; to deviate, ask and log a new decision.
+- Use function components and hooks.
+- Content is authored in Spanish only.

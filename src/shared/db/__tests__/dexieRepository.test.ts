@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { createDexieRepository } from './dexieRepository'
-import { setProgressRepository, useProgressStore } from './progressStore'
-import { createInMemoryRepository } from './progressRepository'
+import { createDexieRepository } from '../dexieRepository'
+import { setProgressRepository, useProgressStore } from '../progressStore'
+import { createInMemoryRepository } from '../progressRepository'
 
 let dbCount = 0
 const freshName = () => `test-db-${++dbCount}`

@@ -1,4 +1,3 @@
-import type { VocabularyGroup } from '../../shared/content'
 import { getVocabularyGroups } from '../../shared/content'
 import { useLearnedCount } from '../../shared/db'
 import { localize, t } from '../../shared/i18n'

@@ -13,7 +13,7 @@ HTMLCanvasElement.prototype.getContext = function getContext() {
 HTMLCanvasElement.prototype.toDataURL = () => `data:image/png;base64,drawing-${++drawingCount}`
 
 // Every test uses fixed fixture content instead of the real files in `content/`.
-// Only `src/shared/content/content.test.ts` reads the real content (with `vi.importActual`).
+// Only `src/shared/content/__tests__/content.test.ts` reads the real content (with `vi.importActual`).
 vi.mock('../shared/content/data', () => import('./fixtures/content'))
 
 afterEach(() => {

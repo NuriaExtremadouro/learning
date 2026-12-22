@@ -1,12 +1,6 @@
 import { useImperativeHandle, useRef, type PointerEvent, type Ref } from 'react'
 import { GridOverlay } from './GridOverlay'
-import { startStroke, type Stroke, type StrokeSample, type StrokeSegment } from './strokeSmoothing'
-
-export type DrawingCanvasHandle = {
-  clear: () => void
-  /** PNG with a transparent background (the grid is not included). */
-  toDataURL: () => string
-}
+import { startStroke } from './strokeSmoothing'
 
 type DrawingCanvasProps = {
   ref?: Ref<DrawingCanvasHandle>

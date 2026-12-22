@@ -1,7 +1,9 @@
 // Read-only access to everything in `content/`. UI code imports from here, never from `content/` directly.
-import { LEVELS, type CourseEntry, type GrammarTopic, type Level, type Tag, type VocabularyWord, type WordSet } from '../../../content/types'
 import { LANG } from '../i18n'
 import { courseEntries, grammarTopics, markdownFiles, tags, vocabularyWords, wordSets } from './data'
+
+/** Easiest first. Used to order levels in every list. */
+export const LEVELS: readonly Level[] = ['N5', 'N4', 'N3', 'N2', 'N1']
 
 export { courseEntries, grammarTopics, tags, vocabularyWords, wordSets }
 
@@ -12,7 +14,7 @@ export function getMarkdown(folder: MarkdownFolder, id: string): string | undefi
   return markdownFiles[`/content/${folder}/${id}/${LANG}.md`] ?? markdownFiles[`/content/${folder}/${id}/es.md`]
 }
 
-export type LevelGroup<T> = { level: Level; items: T[] }
+type LevelGroup<T> = { level: Level; items: T[] }
 
 /** Groups items by level, easiest level first, keeping the original order inside each level. */
 export function groupByLevel<T extends { level: Level }>(items: T[]): LevelGroup<T>[] {
@@ -34,14 +36,6 @@ export function getGrammarTopic(id: string): (GrammarTopic & { markdown: string 
 }
 
 // Vocabulary
-
-export type VocabularyGroup = {
-  /** Stable id, e.g. `n5-verb`. */
-  id: string
-  level: Level
-  tag: Tag
-  words: VocabularyWord[]
-}
 
 /** Groups by level, then by tag (tag order from tags.ts). A word with several tags appears in several groups. */
 export function getVocabularyGroups(

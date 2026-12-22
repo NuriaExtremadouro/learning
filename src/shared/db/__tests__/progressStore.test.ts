@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createInMemoryRepository } from './progressRepository'
-import { setProgressRepository, useProgressStore } from './progressStore'
+import { createInMemoryRepository } from '../progressRepository'
+import { setProgressRepository, useProgressStore } from '../progressStore'
 
 const store = () => useProgressStore.getState()
 

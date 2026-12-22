@@ -1,5 +1,4 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { ProgressRepository, ProgressSnapshot } from './progressRepository'
 
 type IdRow = { id: string }
 

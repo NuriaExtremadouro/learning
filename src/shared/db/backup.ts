@@ -1,9 +1,7 @@
-import type { ProgressSnapshot } from './progressRepository'
-
 const APP_ID = 'aprende-japones'
 const FORMAT_VERSION = 1
 
-export type Backup = {
+type Backup = {
   app: typeof APP_ID
   version: number
   exportedAt: string
@@ -17,8 +15,6 @@ export function createBackup(progress: ProgressSnapshot, now = new Date()): Back
 export function backupFileName(now = new Date()): string {
   return `${APP_ID}-progreso-${now.toISOString().slice(0, 10)}.json`
 }
-
-export type ParseResult = { ok: true; progress: ProgressSnapshot } | { ok: false; reason: 'not-json' | 'not-a-backup' | 'newer-version' }
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string')

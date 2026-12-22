@@ -1,6 +1,5 @@
 // Fixed content for tests. Replaces `src/shared/content/data.ts` in every test (see `../setup.ts`),
 // so tests never depend on the real files in `content/`. Change it only together with the tests.
-import type { CourseEntry, GrammarTopic, Tag, VocabularyWord, WordSet } from '../../../content/types'
 
 export const tags: Tag[] = [
   { id: 'greetings', title: { es: 'Saludos' } },

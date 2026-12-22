@@ -1,5 +1,3 @@
-import type { CourseEntry } from '../types'
-
 // The Course path, in display order.
 // - grammar-lesson: needs `lessons/<id>/es.md`
 // - vocabulary-study / vocabulary-practice: need a `wordSetId` from wordSets.ts

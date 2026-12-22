@@ -1,9 +1,9 @@
 // Progress access for UI code. Components use these hooks, never the store's shape or the repository.
 import { useProgressStore } from './progressStore'
 
-export { backupFileName, createBackup, parseBackup, type ParseResult } from './backup'
+export { backupFileName, createBackup, parseBackup } from './backup'
 export { createDexieRepository } from './dexieRepository'
-export { createInMemoryRepository, type ProgressRepository, type ProgressSnapshot } from './progressRepository'
+export { createInMemoryRepository } from './progressRepository'
 export { setProgressRepository, useProgressStore } from './progressStore'
 
 export function useWordLearned(id: string): boolean {

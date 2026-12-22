@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { initialPracticeState, practiceReducer, type PracticeAction, type PracticeState } from './practiceReducer'
+import { initialPracticeState, practiceReducer } from '../practiceReducer'
 
 const run = (...actions: PracticeAction[]): PracticeState => actions.reduce(practiceReducer, initialPracticeState)
 

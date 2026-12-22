@@ -1,4 +1,3 @@
-import type { Level } from '../../../content/types'
 import { t } from '../i18n'
 
 const colors: Record<Level, string> = {

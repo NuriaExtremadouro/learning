@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { buttonClasses, type ButtonVariant } from './buttonStyles'
+import { buttonClasses } from './buttonStyles'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }
 

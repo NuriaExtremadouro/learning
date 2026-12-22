@@ -1,10 +1,9 @@
 // Safety net for content authoring: run `npm run test` after editing files in `content/`.
-// Unlike every other test, this one reads the REAL files in `content/` (the setup mocks `./data` with fixtures).
+// Unlike every other test, this one reads the REAL files in `content/` (the setup mocks `../data` with fixtures).
 import { describe, expect, it, vi } from 'vitest'
-import type * as ContentData from './data'
 
 const { courseEntries, grammarTopics, markdownFiles, tags, vocabularyWords, wordSets } =
-  await vi.importActual<typeof ContentData>('./data')
+  await vi.importActual<typeof import('../data')>('../data')
 
 function getMarkdown(folder: string, id: string): string | undefined {
   return markdownFiles[`/content/${folder}/${id}/es.md`]
@@ -23,6 +22,20 @@ describe('content', () => {
     expect(duplicates(courseEntries.map((item) => item.id))).toEqual([])
     for (const set of wordSets) {
       expect(duplicates(set.words.map((word) => word.id)), `word set "${set.id}"`).toEqual([])
+    }
+  })
+
+  it('has unique word ids across words.ts and every word set (D29)', () => {
+    const allIds = [...vocabularyWords, ...wordSets.flatMap((set) => set.words)].map((word) => word.id)
+    expect(duplicates(allIds)).toEqual([])
+  })
+
+  // The meaning is the prompt in Study and Practice, so it must point to a single word (D29).
+  // Per list: a word set may repeat a Vocabulary word, but no list may repeat a meaning.
+  it('has unique Spanish meanings in words.ts and inside each word set (D29)', () => {
+    expect(duplicates(vocabularyWords.map((word) => word.meaning.es))).toEqual([])
+    for (const set of wordSets) {
+      expect(duplicates(set.words.map((word) => word.meaning.es)), `word set "${set.id}"`).toEqual([])
     }
   })
 

@@ -1,7 +1,6 @@
 // Content comes from src/test/fixtures/content.ts (mocked in src/test/setup.ts), not from content/.
 import { describe, expect, it } from 'vitest'
-import type { GrammarTopic, Tag, VocabularyWord } from '../../../content/types'
-import { getGrammarTopic, getGrammarTopicsByLevel, getVocabularyGroups } from '.'
+import { getGrammarTopic, getGrammarTopicsByLevel, getVocabularyGroups } from '..'
 
 const topics: GrammarTopic[] = [
   { id: 'b', level: 'N4', title: { es: 'B' } },

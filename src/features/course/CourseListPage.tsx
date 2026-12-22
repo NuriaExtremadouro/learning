@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import type { CourseEntry, CourseEntryType } from '../../../content/types'
 import { getCourseEntries } from '../../shared/content'
 import { useEntryCompleted, useProgressActions } from '../../shared/db'
 import { localize, t } from '../../shared/i18n'

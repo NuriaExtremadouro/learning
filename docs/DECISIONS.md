@@ -41,7 +41,7 @@ To get something functional first. To limit rework: all progress access goes thr
 `origin` is the public repo `github.com/NuriaExtremadouro/learning`. Commits use the GitHub noreply email (set in this repo's git config). A `pre-push` hook (in `.git/hooks`, not versioned) refuses a push to any other URL. Commits and pushes happen only when asked.
 
 **D11. Docs layout** (Accepted, 2026-12-21)
-`CLAUDE.md` holds only what every session needs (goals, stack, conventions, rules, roadmap checklist). Per-feature behaviour lives in `docs/specs/` and is read on demand. Terms in `docs/glossary.md`. This file is the decision log.
+`CLAUDE.md` holds only what every session needs (goals, non-goals, stack, definition of done, commands, roadmap checklist). Conventions and working rules live in `.claude/rules/` (D30). Per-feature behaviour lives in `docs/specs/` and is read on demand. Terms in `docs/glossary.md`. This file is the decision log.
 
 **D12. Model per phase** (Accepted, 2026-12-21)
 Plan with a stronger model (Opus 5.5, or Sonnet 5.5 at high effort) because plans fix the data shape. Implement with Sonnet 5.5 at low or medium effort. Raise effort for design-heavy pieces such as the drawing canvas.
@@ -53,10 +53,10 @@ Words are learned / not learned; Course entries are completed / not completed; "
 "Complete" at the end of a grammar lesson marks the entry as completed. The checkbox in the Course list also toggles it both ways, so users can skip lessons or flag weak ones.
 
 **D15. Content shape** (Accepted, 2026-12-21)
-Metadata is written in TypeScript (`content/**/*.ts`, each list ending in `satisfies <Type>[]`), and explanations in markdown (`<folder>/<id>/es.md`). Types live in `content/types.ts`.
+Metadata is written in TypeScript (`content/**/*.ts`, each list ending in `satisfies <Type>[]`), and explanations in markdown (`<folder>/<id>/es.md`). Types are global, in `src/shared/types/types.d.ts` (D27; until 2026-12-22 they lived in `content/types.ts`).
 - Display order is the array order. Vocabulary groups (level + tag) are computed from `words.ts`, ordered by `tags.ts`.
 - Course: `entries.ts` (ordered, typed by `type`), `wordSets.ts` (own words, referenced by `wordSetId`), `lessons/<id>/es.md`.
-- The UI reads content only through `src/shared/content/`. `content.test.ts` checks ids, markdown files, tags and word sets.
+- The UI reads content only through `src/shared/content/`. `content.test.ts` checks ids, meanings (D29), markdown files, tags and word sets.
 Why TypeScript: typos and missing fields show in the editor and fail the build.
 
 **D16. Markdown rendering via react-markdown** (Accepted, 2026-12-21)
@@ -105,11 +105,42 @@ Resolves the open question in D19.
 
 **D25. Tests use fixture content** (Accepted, 2026-12-22)
 - `src/shared/content/data.ts` is the only module that reads `content/`. `src/test/setup.ts` mocks it with `src/test/fixtures/content.ts` for every test.
-- UI tests assert on the fixture, so adding or editing real content never breaks them.
-- Only `src/shared/content/content.test.ts` reads the real files (`vi.importActual`): it checks ids, tags, markdown files, word sets and that `kanji` is left out rather than empty.
+- Tests assert on the fixture, so adding or editing real content never breaks them. Since D28, the only UI test left is `data.test.tsx`.
+- Only `src/shared/content/__tests__/content.test.ts` reads the real files (`vi.importActual`): it checks ids, meanings (D29), tags, markdown files, word sets and that `kanji` is left out rather than empty.
 
 **D26. Drawing: stroke smoothing and pen pressure** (Accepted, 2026-12-22)
 - `src/features/drawing/strokeSmoothing.ts`, a pure module: ignores moves under `MIN_DISTANCE`, stabilizes with a moving average (`SMOOTHING`), and draws quadratic curves through midpoints. The stroke finishes at the exact lift point.
 - The canvas reads coalesced pointer events, so it gets every reading between frames.
 - Width follows pressure only for `pointerType === 'pen'` (0.5–1.5 × `LINE_WIDTH`). Mouse and fingers don't report useful pressure and keep a fixed width.
 - Tune the feel with `SMOOTHING`: lower is smoother but trails the pen more.
+
+## Conventions
+
+**D27. Shared types are global, in one `types.d.ts`** (Accepted, 2026-12-22)
+Avoids type imports between project files. Replaces `content/types.ts` (D15).
+- A type used by 2+ files (tests included) lives in `src/shared/types/types.d.ts` and is used without importing it. Types used by one file stay in that file, unexported.
+- The file is a script: no top-level `import`/`export`, or its types stop being global. Library types are referenced inline (`import('react').ReactNode`); runtime values can't live there (`LEVELS` moved to `src/shared/content/index.ts`).
+- Library types (`react`, `react-router`, `dexie`) are still imported normally.
+- `skipLibCheck` is off in `tsconfig.app.json`, otherwise TypeScript would skip errors inside `types.d.ts`.
+- Cost: every global name shares one namespace, so names must stay specific.
+- `src/test/__tests__/structure.test.ts` fails on any relative type import, or if `types.d.ts` gains an `import`/`export`.
+
+**D28. Tests cover core logic only, in `__tests__/` folders** (Accepted, 2026-12-22)
+Screen tests broke with every UI redesign, and tests mixed in with source files made folders harder to scan.
+- Tested: utilities, reducers, content loaders and validation, storage (Dexie, store, backups).
+- The grammar, vocabulary, course, study and practice screen tests were deleted. `data.test.tsx` stays: it guards the backup import/export flow, where a bug loses user data.
+- Each test lives in a `__tests__/` folder next to the file it tests. Shared helpers (setup, fixtures, `renderRoute`) stay in `src/test/`.
+- `src/test/__tests__/structure.test.ts` fails on any test file outside a `__tests__/` folder.
+
+**D29. Unique word ids and meanings** (Accepted, 2026-12-22)
+Study and Practice show the meaning as the prompt, so it must point to exactly one word.
+- Word ids are unique across `words.ts` and all word sets.
+- Spanish meanings are unique within `words.ts` and within each word set. A word set may repeat a Vocabulary word, since the two never share a session.
+- Checked in `content.test.ts`.
+
+**D30. Claude rules in `.claude/rules/`, path-scoped** (Accepted, 2026-12-22)
+A single large `CLAUDE.md` loads everything in every session. Split rules keep the always-loaded context small.
+- `CLAUDE.md`: project overview only (D11). `.claude/rules/global.md`: process and architecture rules for every session (no `paths`).
+- Topic files (`storage`, `testing`, `types`, `ui`, `routing`, `words-content`) use `paths:` globs, so they load only when Claude works on matching files.
+- Rules point to D-entries instead of repeating them. A rule that tooling can check also gets a test or lint guard (D27, D28, D29).
+- `.claude/` is committed (shared project config), except `settings.local.json`.
