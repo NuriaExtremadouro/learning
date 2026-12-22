@@ -12,7 +12,7 @@ export const es = {
     level: (level: string) => `Nivel ${level}`,
   },
   grammar: {
-    intro: 'Consulta las explicaciones por nivel siempre que lo necesites. Nota: esta sección está en desarrollo.',
+    intro: 'Consulta las explicaciones gramaticales organizadas por nivel. Nota: el desarrollo de esta sección está en espera mientras creo el Curso y Vocabulario.',
     practice: 'Practicar',
     practiceSoon: 'La práctica de gramática llegará pronto.',
     notFoundTitle: 'No encontramos este tema',
@@ -20,7 +20,7 @@ export const es = {
     backToList: 'Volver a gramática',
   },
   vocabulary: {
-    intro: 'Grupos de palabras por nivel y categoría. Marca las que ya sabes. Nota: esta sección está en desarrollo.',
+    intro: 'Aprende grupos de palabras organizados por nivel y categoría. Nota: esta sección está en desarrollo. Última actualización: 22/12/2026.',
     backToList: 'Volver a vocabulario',
     backToGroup: 'Volver al grupo',
     learnedCount: (learned: number, total: number) => `${learned}/${total}`,
@@ -34,7 +34,7 @@ export const es = {
     notFoundBody: 'Puede que el enlace no sea correcto o que el grupo ya no exista.',
   },
   course: {
-    intro: 'Tu camino paso a paso: lecciones, vocabulario y práctica. Nota: esta sección está en desarrollo.',
+    intro: 'Aprende japonés paso a paso con lecciones de gramática y vocabulario. Nota: esta sección está en desarrollo. Última actualización: 22/12/2026.',
     entryTypes: {
       'grammar-lesson': 'Lección',
       'vocabulary-study': 'Estudio de vocabulario',
@@ -65,7 +65,7 @@ export const es = {
     deleteCharacter: (n: number) => `Eliminar carácter ${n}`,
     characterLabel: (n: number) => `Carácter ${n}`,
     yourCharacters: 'Tus caracteres',
-    nothingDrawn: 'Esta vez no dibujaste nada. ¡A la próxima!',
+    nothingDrawn: '¡No dibujaste nada! Para la próxima, recuerda pulsar "Siguiente carácter" después de cada carácter que dibujes.',
     nextWord: 'Siguiente palabra',
     finish: 'Terminar',
   },
@@ -77,7 +77,7 @@ export const es = {
   },
   data: {
     title: 'Tus datos',
-    intro: 'Tu progreso se guarda solo en este navegador, en este dispositivo.',
+    intro: 'Tu progreso se guarda solo en este navegador y dispositivo. Nota: esto no funciona muy fino, yo no me arriesgaría.',
     summaryTitle: 'Tu progreso',
     learnedWords: (n: number) => (n === 1 ? '1 palabra aprendida' : `${n} palabras aprendidas`),
     completedEntries: (n: number) => (n === 1 ? '1 parte del curso completada' : `${n} partes del curso completadas`),
