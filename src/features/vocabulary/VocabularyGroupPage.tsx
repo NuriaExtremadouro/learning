@@ -17,7 +17,7 @@ function WordRow({ word }: { word: VocabularyWord }) {
       <div className="min-w-0">
         <p className="text-lg font-semibold">{meaning}</p>
         <p lang="ja" className="text-ink-soft">
-          {word.kanji ?? word.kana}
+          {word.kanji || word.kana}
         </p>
       </div>
       <StateCheckbox

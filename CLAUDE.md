@@ -37,6 +37,7 @@ Do not add dependencies or switch tools without discussing it first. Prefer the 
 - Japanese text: `lang="ja"` only on pure-Japanese elements; mixed text relies on the font stack (D18). Show kanji larger in study cards.
 - Terminology: use the terms in `docs/glossary.md` for UI text, identifiers and specs. If you hit an inconsistent term, flag it instead of picking silently.
 - Small, focused components; add tests for storage logic and non-trivial utilities.
+- UI tests use `src/test/fixtures/content.ts` (D25); never assert on real content outside `content.test.ts`.
 
 ## Working agreements
 - Before working on a roadmap step, read its spec in `docs/specs/` (only that one). Propose a short plan and wait for approval before large changes.

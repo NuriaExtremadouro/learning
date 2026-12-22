@@ -1,6 +1,14 @@
 // Safety net for content authoring: run `npm run test` after editing files in `content/`.
-import { describe, expect, it } from 'vitest'
-import { courseEntries, getMarkdown, grammarTopics, tags, vocabularyWords, wordSets } from '.'
+// Unlike every other test, this one reads the REAL files in `content/` (the setup mocks `./data` with fixtures).
+import { describe, expect, it, vi } from 'vitest'
+import type * as ContentData from './data'
+
+const { courseEntries, grammarTopics, markdownFiles, tags, vocabularyWords, wordSets } =
+  await vi.importActual<typeof ContentData>('./data')
+
+function getMarkdown(folder: string, id: string): string | undefined {
+  return markdownFiles[`/content/${folder}/${id}/es.md`]
+}
 
 function duplicates(ids: string[]): string[] {
   return ids.filter((id, index) => ids.indexOf(id) !== index)
@@ -53,6 +61,13 @@ describe('content', () => {
     for (const word of allWords) {
       expect(word.meaning.es.trim(), `word "${word.id}" meaning`).not.toBe('')
       expect(word.kana.trim(), `word "${word.id}" kana`).not.toBe('')
+    }
+  })
+
+  it('leaves out kanji for words written only in kana (no empty string)', () => {
+    const allWords = [...vocabularyWords, ...wordSets.flatMap((set) => set.words)]
+    for (const word of allWords) {
+      if ('kanji' in word) expect(word.kanji?.trim(), `word "${word.id}": remove \`kanji: ''\``).toBeTruthy()
     }
   })
 })

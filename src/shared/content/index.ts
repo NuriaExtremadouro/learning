@@ -1,31 +1,9 @@
 // Read-only access to everything in `content/`. UI code imports from here, never from `content/` directly.
-import courseEntriesData from '../../../content/course/entries'
-import wordSetsData from '../../../content/course/wordSets'
-import grammarTopicsData from '../../../content/grammar/topics'
-import {
-  LEVELS,
-  type CourseEntry,
-  type GrammarTopic,
-  type Level,
-  type Tag,
-  type VocabularyWord,
-  type WordSet,
-} from '../../../content/types'
-import tagsData from '../../../content/vocabulary/tags'
-import wordsData from '../../../content/vocabulary/words'
+import { LEVELS, type CourseEntry, type GrammarTopic, type Level, type Tag, type VocabularyWord, type WordSet } from '../../../content/types'
 import { LANG } from '../i18n'
+import { courseEntries, grammarTopics, markdownFiles, tags, vocabularyWords, wordSets } from './data'
 
-export const grammarTopics: GrammarTopic[] = grammarTopicsData
-export const tags: Tag[] = tagsData
-export const vocabularyWords: VocabularyWord[] = wordsData
-export const wordSets: WordSet[] = wordSetsData
-export const courseEntries: CourseEntry[] = courseEntriesData
-
-const markdownFiles = import.meta.glob<string>('/content/**/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-})
+export { courseEntries, grammarTopics, tags, vocabularyWords, wordSets }
 
 type MarkdownFolder = 'grammar/topics' | 'course/lessons'
 

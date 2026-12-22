@@ -20,7 +20,7 @@ export const es = {
     backToList: 'Volver a gramática',
   },
   vocabulary: {
-    intro: 'Grupos de palabras por nivel y categoría. Marca las que ya sabes. Nota: esta sección está en desarollo.',
+    intro: 'Grupos de palabras por nivel y categoría. Marca las que ya sabes. Nota: esta sección está en desarrollo.',
     backToList: 'Volver a vocabulario',
     backToGroup: 'Volver al grupo',
     learnedCount: (learned: number, total: number) => `${learned}/${total}`,

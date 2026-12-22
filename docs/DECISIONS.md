@@ -102,3 +102,14 @@ Resolves the open question in D19.
 - Served from `/learning/`: Vite `base`, the router `basename` (from `import.meta.env.BASE_URL`) and the PWA `start_url`/`scope`/`navigateFallback` all use it.
 - GitHub Pages has no rewrites, so the build copies `index.html` to `404.html`: deep links load the app (with a 404 status on the very first load), then the service worker serves every route.
 - `.github/workflows/deploy.yml` runs lint, tests and build, then deploys, on every push to `main`.
+
+**D25. Tests use fixture content** (Accepted, 2026-12-22)
+- `src/shared/content/data.ts` is the only module that reads `content/`. `src/test/setup.ts` mocks it with `src/test/fixtures/content.ts` for every test.
+- UI tests assert on the fixture, so adding or editing real content never breaks them.
+- Only `src/shared/content/content.test.ts` reads the real files (`vi.importActual`): it checks ids, tags, markdown files, word sets and that `kanji` is left out rather than empty.
+
+**D26. Drawing: stroke smoothing and pen pressure** (Accepted, 2026-12-22)
+- `src/features/drawing/strokeSmoothing.ts`, a pure module: ignores moves under `MIN_DISTANCE`, stabilizes with a moving average (`SMOOTHING`), and draws quadratic curves through midpoints. The stroke finishes at the exact lift point.
+- The canvas reads coalesced pointer events, so it gets every reading between frames.
+- Width follows pressure only for `pointerType === 'pen'` (0.5–1.5 × `LINE_WIDTH`). Mouse and fingers don't report useful pressure and keep a fixed width.
+- Tune the feel with `SMOOTHING`: lower is smoother but trails the pen more.

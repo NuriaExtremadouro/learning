@@ -1,3 +1,4 @@
+// Content comes from src/test/fixtures/content.ts (mocked in src/test/setup.ts), not from content/.
 import { describe, expect, it } from 'vitest'
 import type { GrammarTopic, Tag, VocabularyWord } from '../../../content/types'
 import { getGrammarTopic, getGrammarTopicsByLevel, getVocabularyGroups } from '.'
