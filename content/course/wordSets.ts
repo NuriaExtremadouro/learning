@@ -19,8 +19,8 @@ export default [
   {
     id: 'greetings',
     words: [
-      { id: 'c-11', meaning: { es: 'Buenos días (por la mañana, casual)' }, kana: 'おはよう', kanji: '' },
-      { id: 'c-12', meaning: { es: 'Buenos días (por la mañana, formal)' }, kana: 'おはようございます', kanji: '' },
+      { id: 'c-11', meaning: { es: 'Buenos días (por la mañana, casual)' }, kana: 'おはよう' },
+      { id: 'c-12', meaning: { es: 'Buenos días (por la mañana, formal)' }, kana: 'おはようございます' },
       { id: 'c-13', meaning: { es: 'Buenas tardes; buenos días' }, kana: 'こんにちは' },
       { id: 'c-14', meaning: { es: 'Buenas noches (como saludo)' }, kana: 'こんばんは' },
       { id: 'c-15', meaning: { es: 'Perro' }, kana: 'いぬ', kanji: '犬' },
