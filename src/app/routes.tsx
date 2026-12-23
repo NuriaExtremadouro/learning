@@ -5,6 +5,7 @@ import { DataPage } from '../features/data/DataPage'
 import { GrammarListPage } from '../features/grammar/GrammarListPage'
 import { GrammarTopicPage } from '../features/grammar/GrammarTopicPage'
 import { VocabularyWritePage } from '../features/write/VocabularyWritePage'
+import { GrammarPhrasesPage } from '../features/phrases/GrammarPhrasesPage'
 import { VocabularyMatchPage } from '../features/match/VocabularyMatchPage'
 import { VocabularyStudyPage } from '../features/study/VocabularyStudyPage'
 import { VocabularyGroupPage } from '../features/vocabulary/VocabularyGroupPage'
@@ -28,6 +29,7 @@ export const routes: RouteObject[] = [
       { path: 'vocabulary/:groupId/match/unlearned', element: <VocabularyMatchPage key="unlearned" mode="unlearned" /> },
       { path: 'grammar', element: <GrammarListPage /> },
       { path: 'grammar/:topicId', element: <GrammarTopicPage /> },
+      { path: 'grammar/:topicId/phrases', element: <GrammarPhrasesPage /> },
       { path: 'data', element: <DataPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

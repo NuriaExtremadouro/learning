@@ -55,8 +55,8 @@ Words are learned / not learned; Course entries are completed / not completed; "
 **D15. Content shape** (Accepted, 2026-12-21)
 Metadata is written in TypeScript (`content/**/*.ts`, each list ending in `satisfies <Type>[]`), and explanations in markdown (`<folder>/<id>/es.md`). Types are global, in `src/shared/types/types.d.ts` (D27; until 2026-12-22 they lived in `content/types.ts`).
 - Display order is the array order. Vocabulary groups (level + tag) are computed from `words.ts`, ordered by `tags.ts`.
-- Course: `entries.ts` (ordered, typed by `type`), `wordSets.ts` (own words, referenced by `wordSetId`), `verbSets.ts` (own verbs, referenced by `verbSetIds`, D32), `lessons/<id>/es.md`.
-- Grammar: `conjugation/bases.ts` and `conjugation/forms.ts` hold the conjugation rules (D32).
+- Course: `entries.ts` (ordered, typed by `type`), `wordSets.ts` (own words, referenced by `wordSetId`), `verbSets.ts` (own verbs, referenced by `verbSetIds`, D32), `sentenceSets.ts` (D33), `lessons/<id>/es.md`.
+- Grammar: `conjugation/bases.ts` and `conjugation/forms.ts` hold the conjugation rules (D32). `sentenceSets.ts` holds the topics' sentence sets, linked by an optional `sentenceSetId` on a topic (D33).
 - The UI reads content only through `src/shared/content/`. `content.test.ts` checks ids, meanings (D29), markdown files, tags and word sets.
 Why TypeScript: typos and missing fields show in the editor and fail the build.
 
@@ -76,7 +76,7 @@ Open for step 7: Course word-set words have their own ids. Should "Learned" in a
 **D20. Study and Practice session behaviour** (Accepted, 2026-12-21; Practice is Write since D31, which also adds Match)
 - Words are shuffled once when a session starts. "Practice unlearned" picks its words at that moment.
 - "Aprendida" / "Necesito estudiarla" set the word's state to the answer and move to the next card.
-- In the Course, the card buttons store nothing (no shared state with Vocabulary). Finishing any Course entry (lesson, study or practice) marks it as completed.
+- In the Course, cards have no "Aprendida" / "Necesito estudiarla" buttons and "Saltar" reads "Siguiente" (since 2026-12-23; before, the buttons were shown and stored nothing). No shared state with Vocabulary. Finishing any Course entry (lesson, study or practice) marks it as completed.
 - One `StudySession` and one `PracticeSession` serve both sections; small page wrappers supply the words, the back link and what finishing does.
 Resolves the open question in D19.
 
@@ -150,7 +150,7 @@ A single large `CLAUDE.md` loads everything in every session. Split rules keep t
 
 **D31. Practice renamed to Write; Match mode** (Accepted, 2026-12-23)
 "Practice" was too generic once a second vocabulary exercise existed. Spec: `docs/specs/vocabulary-match.md`.
-- The drawing session is Write mode: folder `src/features/write/`, entry type `vocabulary-write`, routes `.../write/{all,unlearned}`. "Practice" stays reserved for grammar exercises (`grammar-practice`).
+- The drawing session is Write mode: folder `src/features/write/`, entry type `vocabulary-write`, routes `.../write/{all,unlearned}`. "Practice" stays reserved for grammar exercises (`grammar-practice`; retired in D33, the grammar exercise is `grammar-phrases`).
 - Course entry ids were renamed too (`introduction-practice` -> `introduction-write`). No migration: nobody used the app yet. Rows stored under old ids stay in IndexedDB, unused.
 - Match mode lives in `src/features/match/`. `buildMatchQuestions` (pure, tested) builds the whole session at the start: question order, a random language per question and shuffled options. They stay fixed, so the session can't change under the user.
 - Wrong options come from a `pool`: the whole vocabulary group (even in "Match unlearned") or the Course word set. A wrong option never shares kanji, kana or meaning with the question word. Japanese options never share kanji or kana with each other, Spanish options never share a meaning.
@@ -167,4 +167,12 @@ The `grammar-verbs` Course exercise asks for a verb in a form and checks the ans
 - The real rules are tested in `content.test.ts` (the only test allowed to read real content, D25): about 100 expected conjugations covering every type, every godan ending and the forms that don't apply. The mechanics are tested with fixture rules.
 - A session is built once at the start (`buildVerbQuestions`): every existing verb + form pair, shuffled, cut to `questionCount`. Pairs never repeat, so sessions can be shorter. Answers are trimmed and must equal the kana or kanji answer.
 - Verbs use ids `vb-N`, unique with all word ids (D29). `japaneseText` moved to `src/shared/utils/`, shared by Match and Verbs.
+
+**D33. Sentence building (grammar-phrases)** (Accepted, 2026-12-23)
+Practises grammar by translating a Spanish sentence with tappable pieces. Spec: `docs/specs/grammar-phrases.md`.
+- Content: `content/course/sentenceSets.ts` and `content/grammar/sentenceSets.ts`, separate like word sets and vocabulary (D6). A `SentenceSet` has `sentences`, `fillers` and `sentenceCount` (sentences per session). A sentence has `meaning` (language-keyed, D7), `kanji` with `|` between pieces, and `kana`.
+- Course entries point to a set with `sentenceSetId`. Grammar topics have an optional `sentenceSetId`: with one, the topic shows "Practicar" (route `/grammar/:topicId/phrases`); without, no button. The "coming soon" placeholder (`SoonActions`) was deleted.
+- `buildPhraseQuestions` (pure, tested) builds the session at the start: random sentences without repeats, each with its `|` pieces plus 2-4 fillers (never identical to a correct piece, never repeated, fewer if they run out), shuffled. Pieces carry an id so identical ones stay separate.
+- No verdict: Japanese allows several translations, so the user compares their sentence with the suggested one. Nothing is stored in the Grammar section (D5); the Course entry is completed on "Terminar".
+- `content.test.ts` checks the real sets: 2+ non-empty pieces per sentence, no `|` in kana, unique Spanish sentences per set, valid links.
 

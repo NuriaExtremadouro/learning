@@ -1,7 +1,7 @@
 import { useParams } from 'react-router'
 import { getGrammarTopic } from '../../shared/content'
 import { t } from '../../shared/i18n'
-import { Card, LevelBadge, Markdown, MessagePage, PageHeader, SoonActions } from '../../shared/ui'
+import { ButtonLink, Card, LevelBadge, Markdown, MessagePage, PageHeader } from '../../shared/ui'
 
 const back = { to: '/grammar', label: t.grammar.backToList }
 
@@ -26,8 +26,12 @@ export function GrammarTopicPage() {
         </div>
         <Markdown>{topic.markdown}</Markdown>
       </Card>
-      {/* Practice is not built yet (future grammar exercises). */}
-      <SoonActions actions={[{ label: t.grammar.practice }]} hint={t.grammar.practiceSoon} />
+      {/* Only topics with a sentence set have an exercise (grammar-phrases). */}
+      {topic.sentenceSetId && (
+        <div className="mt-6">
+          <ButtonLink to="phrases">{t.grammar.practice}</ButtonLink>
+        </div>
+      )}
     </>
   )
 }

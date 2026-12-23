@@ -10,6 +10,7 @@ const icons: Record<CourseEntryType, string> = {
   'vocabulary-write': '✏️',
   'vocabulary-match': '🧩',
   'grammar-verbs': '🔁',
+  'grammar-phrases': '🧱',
 }
 
 const rowAction =

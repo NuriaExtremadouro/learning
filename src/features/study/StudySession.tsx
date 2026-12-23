@@ -7,7 +7,10 @@ type StudySessionProps = {
   /** At least one word. Shuffled once when the session starts. */
   words: Word[]
   back: { to: string; label: string }
-  /** Called by "Aprendida" / "Necesito estudiarla". Leave out to store nothing (Course). */
+  /**
+   * Called by "Aprendida" / "Necesito estudiarla". Leave out to store nothing (Course): the card then has
+   * no such buttons, and "Saltar" reads "Siguiente".
+   */
   onMark?: (word: Word, learned: boolean) => void
   /** Called after the last card. */
   onFinish: () => void
@@ -23,6 +26,8 @@ export function StudySession({ words, back, onMark, onFinish }: StudySessionProp
   const word = cards[index]
   const isLast = index === cards.length - 1
   const meaning = localize(word.meaning)
+  // Only the Vocabulary section tracks learned words, so only it gets the learned buttons.
+  const canMark = onMark !== undefined
 
   function next() {
     if (isLast) {
@@ -67,20 +72,19 @@ export function StudySession({ words, back, onMark, onFinish }: StudySessionProp
             <h1 className="text-3xl font-bold">{meaning}</h1>
           )}
         </div>
-        {flipped ? (
+        {!flipped && <Button onClick={flip}>{t.study.flip}</Button>}
+        {flipped && canMark && (
           <div className="grid w-full gap-3">
             <Button onClick={() => mark(true)}>{t.study.learned}</Button>
             <Button variant="secondary" onClick={() => mark(false)}>
               {t.study.needsStudy}
             </Button>
           </div>
-        ) : (
-          <Button onClick={flip}>{t.study.flip}</Button>
         )}
       </Card>
       <div className="mt-4">
         <Button variant="ghost" onClick={next}>
-          {isLast ? t.study.finish : t.study.skip}
+          {isLast ? t.study.finish : canMark ? t.study.skip : t.study.next}
         </Button>
       </div>
     </>

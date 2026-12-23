@@ -6,6 +6,7 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 - Three sections: Grammar (reference), Vocabulary (large word groups), Course (guided path mixing grammar and small hand-picked word sets).
 - Write vocabulary by free hand-drawing on a canvas (touch, mouse, stylus). The user judges their own writing.
 - Match words with their translation (multiple choice).
+- Practise grammar by conjugating verbs and building sentences from pieces.
 - Remember what the user has learned (vocabulary words) and completed (Course entries).
 - Works on desktop and mobile; installable as a PWA. Offline support is nice-to-have, not a blocker.
 
@@ -59,3 +60,4 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 ## Roadmap (V2)
 - [x] 1. Rename Practice to Write and add Vocabulary Match mode: [vocabulary-match](docs/specs/vocabulary-match.md)
 - [x] 2. Verb conjugation exercise (grammar-verbs): [grammar-verbs](docs/specs/grammar-verbs.md)
+- [x] 3. Sentence-building exercise (grammar-phrases): [grammar-phrases](docs/specs/grammar-phrases.md)

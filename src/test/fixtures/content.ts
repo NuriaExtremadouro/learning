@@ -19,7 +19,7 @@ export const vocabularyWords: VocabularyWord[] = [
 ]
 
 export const grammarTopics: GrammarTopic[] = [
-  { id: 'desu', level: 'N5', title: { es: 'です: ser / estar (forma educada)' } },
+  { id: 'desu', level: 'N5', title: { es: 'です: ser / estar (forma educada)' }, sentenceSetId: 'frases-desu' },
   { id: 'particula-wa', level: 'N5', title: { es: 'La partícula は: el tema de la frase' } },
   { id: 'te-iru', level: 'N4', title: { es: '〜ている: acciones en curso y estados' } },
 ]
@@ -49,6 +49,7 @@ export const courseEntries: CourseEntry[] = [
     forms: ['present', 'negative'],
     questionCount: 5,
   },
+  { id: 'presentaciones-frases', type: 'grammar-phrases', title: { es: 'Formar frases: presentaciones' }, sentenceSetId: 'frases-curso' },
 ]
 
 // Small conjugation rules: enough to test the mechanics. The real rules are checked in content.test.ts.
@@ -101,6 +102,28 @@ export const verbSets: VerbSet[] = [
       { id: 'kuru', meaning: { es: 'venir' }, kana: 'くる', kanji: '来る', type: 'kuru' },
       { id: 'aru', meaning: { es: 'haber' }, kana: 'ある', type: 'aru' },
     ],
+  },
+]
+
+export const courseSentenceSets: SentenceSet[] = [
+  {
+    id: 'frases-curso',
+    sentenceCount: 2,
+    sentences: [
+      { meaning: { es: 'Soy estudiante.' }, kanji: 'わたしは|学生|です', kana: 'わたしはがくせいです' },
+      { meaning: { es: 'Soy profesor.' }, kanji: 'わたしは|先生|です', kana: 'わたしはせんせいです' },
+      { meaning: { es: 'Encantado.' }, kanji: 'はじめまして', kana: 'はじめまして' },
+    ],
+    fillers: ['が', 'を', 'です', 'ます', 'あなた'],
+  },
+]
+
+export const grammarSentenceSets: SentenceSet[] = [
+  {
+    id: 'frases-desu',
+    sentenceCount: 5,
+    sentences: [{ meaning: { es: 'Es agua.' }, kanji: '水|です', kana: 'みずです' }],
+    fillers: [],
   },
 ]
 

@@ -26,6 +26,7 @@ Both the Vocabulary and Course sections require learning vocabulary. The UI must
 ## For Course section
 
 - The behaviour will be the same as the Vocabulary section. Only the words used for the randomization change. And the navigation (it navigates back to the Course page, not to a vocabulary list).
-- The card buttons only move to the next card: Course sessions never change the learned state of the Vocabulary section.
+- The back of the card has no "Learned" / "Needs study" buttons: the Course doesn't track which words need more study, and Course sessions never change the learned state of the Vocabulary section.
+- The "Skip" button reads "Next" instead ("Finish" on the last card).
 - Finishing the session (last card) marks the Course entry as completed and returns to the Course list.
 - This "Study mode" will trigger from Course buttons that are of type `vocabulary-study`.

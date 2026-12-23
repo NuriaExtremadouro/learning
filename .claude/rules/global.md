@@ -8,7 +8,7 @@
 - Never commit personal, sensitive or security-related data.
 - Don't commit or push unless asked.
 - Ask before adding or switching dependencies. Prefer the simplest option.
-- Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `write`, `match`, `verbs`, `drawing`).
+- Feature folders under `src/features/` (`grammar`, `vocabulary`, `course`, `study`, `write`, `match`, `verbs`, `phrases`, `drawing`).
 - Shared code in `src/shared/`.
 - Content lives in `content/` (TypeScript metadata + markdown bodies; shape in `docs/DECISIONS.md` D15).
 - UI reads content only through `src/shared/content/`.

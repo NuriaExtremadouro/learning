@@ -1,6 +1,18 @@
 // Read-only access to everything in `content/`. UI code imports from here, never from `content/` directly.
 import { LANG } from '../i18n'
-import { courseEntries, grammarTopics, markdownFiles, tags, verbBases, verbForms, verbSets, vocabularyWords, wordSets } from './data'
+import {
+  courseEntries,
+  courseSentenceSets,
+  grammarSentenceSets,
+  grammarTopics,
+  markdownFiles,
+  tags,
+  verbBases,
+  verbForms,
+  verbSets,
+  vocabularyWords,
+  wordSets,
+} from './data'
 
 /** Easiest first. Used to order levels in every list. */
 export const LEVELS: readonly Level[] = ['N5', 'N4', 'N3', 'N2', 'N1']
@@ -85,4 +97,14 @@ export function getVerbSet(id: string): VerbSet | undefined {
 /** Bases and forms, as `conjugate` needs them. */
 export function getVerbRules(): VerbRules {
   return { bases: verbBases, forms: verbForms }
+}
+
+// Sentences (grammar-phrases). Course and Grammar sets are separate lists.
+
+export function getCourseSentenceSet(id: string): SentenceSet | undefined {
+  return courseSentenceSets.find((set) => set.id === id)
+}
+
+export function getGrammarSentenceSet(id: string): SentenceSet | undefined {
+  return grammarSentenceSets.find((set) => set.id === id)
 }

@@ -23,6 +23,8 @@ type GrammarTopic = {
   id: string
   level: Level
   title: LocalizedText
+  /** Optional sentence set (from `content/grammar/sentenceSets.ts`). Topics with one show a "Practicar" button. */
+  sentenceSetId?: string
 }
 
 type Tag = {
@@ -64,6 +66,8 @@ type CourseEntry =
   | (CourseEntryBase & { type: 'vocabulary-match'; wordSetId: string })
   /** Asks `questionCount` verb + form pairs, picked from the verbs of `verbSetIds` and the `forms` (form ids). */
   | (CourseEntryBase & { type: 'grammar-verbs'; verbSetIds: string[]; forms: string[]; questionCount: number })
+  /** Builds sentences from a set in `content/course/sentenceSets.ts`. */
+  | (CourseEntryBase & { type: 'grammar-phrases'; sentenceSetId: string })
 
 type CourseEntryType = CourseEntry['type']
 
@@ -135,6 +139,34 @@ type VocabularyGroup = {
   level: Level
   tag: Tag
   words: VocabularyWord[]
+}
+
+// Sentences (grammar-phrases, D33)
+
+/** A sentence to translate. `kanji` marks its pieces with `|` (e.g. `わたしは|学生|です`); `kana` has no `|`. */
+type Sentence = {
+  meaning: LocalizedText
+  kanji: string
+  kana: string
+}
+
+/** Sentences for a `grammar-phrases` exercise. The Course and the Grammar section have separate sets. */
+type SentenceSet = {
+  id: string
+  /** How many sentences a session shows, picked at random. If the set has fewer, the session shows all of them. */
+  sentenceCount: number
+  sentences: Sentence[]
+  /** Wrong pieces, in kanji or kana. 2 to 4 are mixed into each sentence. */
+  fillers: string[]
+}
+
+/** One tappable piece. `id` tells apart identical pieces (は twice). */
+type SentencePiece = { id: number; text: string }
+
+type PhraseQuestion = {
+  sentence: Sentence
+  /** Correct pieces and fillers, shuffled. */
+  pieces: SentencePiece[]
 }
 
 // Progress (D19, D22)

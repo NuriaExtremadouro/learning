@@ -3,7 +3,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import { conjugate, hasKnownEnding } from '../conjugation'
 
-const { courseEntries, grammarTopics, markdownFiles, tags, verbBases, verbForms, verbSets, vocabularyWords, wordSets } =
+const {
+  courseEntries,
+  courseSentenceSets,
+  grammarSentenceSets,
+  grammarTopics,
+  markdownFiles,
+  tags,
+  verbBases,
+  verbForms,
+  verbSets,
+  vocabularyWords,
+  wordSets,
+} =
   await vi.importActual<typeof import('../data')>('../data')
 
 function getMarkdown(folder: string, id: string): string | undefined {
@@ -23,6 +35,8 @@ describe('content', () => {
     expect(duplicates(courseEntries.map((item) => item.id))).toEqual([])
     expect(duplicates(verbSets.map((item) => item.id))).toEqual([])
     expect(duplicates(verbForms.map((item) => item.id))).toEqual([])
+    expect(duplicates(courseSentenceSets.map((item) => item.id))).toEqual([])
+    expect(duplicates(grammarSentenceSets.map((item) => item.id))).toEqual([])
     for (const set of wordSets) {
       expect(duplicates(set.words.map((word) => word.id)), `word set "${set.id}"`).toEqual([])
     }
@@ -264,6 +278,52 @@ describe('verbs', () => {
     for (const form of verbForms) {
       expect(conjugate(taberu, form.id, rules), `ichidan / ${form.id}`).not.toBeNull()
       expect(conjugate(kaeru, form.id, rules), `godan / ${form.id}`).not.toBeNull()
+    }
+  })
+})
+
+// grammar-phrases (D33). Course and Grammar sentence sets are separate lists with the same shape.
+describe('sentence sets', () => {
+  const allSets = [...courseSentenceSets, ...grammarSentenceSets]
+
+  it('gives every set at least one sentence and a positive sentenceCount', () => {
+    for (const set of allSets) {
+      expect(set.sentences.length, `set "${set.id}" has no sentences`).toBeGreaterThan(0)
+      expect(Number.isInteger(set.sentenceCount) && set.sentenceCount >= 1, `set "${set.id}" sentenceCount`).toBe(true)
+    }
+  })
+
+  it('splits every sentence into 2+ non-empty pieces, with meaning and kana', () => {
+    for (const set of allSets) {
+      for (const sentence of set.sentences) {
+        const name = `set "${set.id}", sentence "${sentence.kanji}"`
+        const pieces = sentence.kanji.split('|')
+        expect(pieces.length, `${name}: mark the pieces with |`).toBeGreaterThanOrEqual(2)
+        expect(pieces.filter((piece) => piece.trim() === ''), `${name}: empty piece (|| or | at an end)`).toEqual([])
+        expect(sentence.meaning.es.trim(), `${name}: meaning`).not.toBe('')
+        expect(sentence.kana.trim(), `${name}: kana`).not.toBe('')
+        expect(sentence.kana.includes('|'), `${name}: kana has no |`).toBe(false)
+      }
+    }
+  })
+
+  it('has unique Spanish sentences inside each set, and no empty fillers', () => {
+    for (const set of allSets) {
+      expect(duplicates(set.sentences.map((sentence) => sentence.meaning.es)), `set "${set.id}"`).toEqual([])
+      expect(set.fillers.filter((filler) => filler.trim() === '' || filler.includes('|')), `set "${set.id}" fillers`).toEqual([])
+    }
+  })
+
+  it('points every grammar-phrases entry to a Course set, and every topic to a Grammar set', () => {
+    const courseIds = new Set(courseSentenceSets.map((set) => set.id))
+    const grammarIds = new Set(grammarSentenceSets.map((set) => set.id))
+    for (const entry of courseEntries) {
+      if (entry.type !== 'grammar-phrases') continue
+      expect(courseIds.has(entry.sentenceSetId), `entry "${entry.id}" uses unknown set "${entry.sentenceSetId}"`).toBe(true)
+    }
+    for (const topic of grammarTopics) {
+      if (!topic.sentenceSetId) continue
+      expect(grammarIds.has(topic.sentenceSetId), `topic "${topic.id}" uses unknown set "${topic.sentenceSetId}"`).toBe(true)
     }
   })
 })

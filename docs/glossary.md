@@ -20,7 +20,7 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Course entry state | Learning state of a course entry (completed/not completed) |  |
 | Grammar topic | One item of the Grammar section: a title and a markdown explanation. A reference, with no state | lesson, rule, article |
 | Course entry | One item of the Course list; has a type | part, topic, item |
-| Entry type | `grammar-lesson` (renders markdown), `vocabulary-study`, `vocabulary-write`, `vocabulary-match`, `grammar-verbs`; later `grammar-practice` | `grammar-study` |
+| Entry type | `grammar-lesson` (renders markdown), `vocabulary-study`, `vocabulary-write`, `vocabulary-match`, `grammar-verbs`, `grammar-phrases` | `grammar-study`, `grammar-practice` |
 | Verb | A word of a verb set, with a verb type | |
 | Verb type | `ichidan`, `godan`, or the irregular `suru`, `kuru`, `iku`, `aru`, `irassharu`, `kudasaru`. Always written in the content, never guessed | verb group, class |
 | Verb set | Small hand-picked list of verbs used by `grammar-verbs` Course entries | verb list |
@@ -28,6 +28,10 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Base | One of the 7 building blocks of a verb: base 1, 2, 3, 4, 5, te, ta | stem |
 | Conjugated form | A base plus a suffix (Presente negativo = base 1 + ない) | |
 | Variant | A form of a derived verb (Potencial negativo = Potencial, then Presente negativo) | |
+| Sentence set | Sentences (plus fillers and a session length) for a `grammar-phrases` exercise. Course and Grammar have separate ones | phrase set |
+| Sentence | A Spanish sentence with its Japanese translation in kanji (pieces marked with `|`) and kana | phrase |
+| Piece | A tappable part of the Japanese sentence in a `grammar-phrases` exercise | badge, chip |
+| Filler | A wrong piece mixed with the correct ones | bad badge, distractor |
 
 ## Spanish UI labels (proposed, edit freely)
 
@@ -44,6 +48,12 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Correct / Wrong (Match result) | ¡Correcto! / ¡Fallaste! |
 | Course type: write / match | Escribir vocabulario / Relacionar traducciones |
 | Course type: verbs | Conjugar verbos |
+| Course type: phrases | Formar frases |
+| Practice (grammar topic) | Practicar |
+| Phrases prompt / after checking | Traduce la frase: / Compara tu resultado |
+| Check (phrases) | Comprobar |
+| Your answer / Correct answer (phrases) | Esta fue tu respuesta: / Esta es la frase correcta: |
+| Next sentence | Siguiente frase |
 | Verbs prompt | Usando kanji o kana, escribe {verb} ({meaning}) en {form}: |
 | Check (verbs) | Comprobar |
 | Next verb | Siguiente verbo |
@@ -53,6 +63,7 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Learned / Not learned (word state) | Aprendida / No aprendida |
 | Completed / Not completed (entry state) | Completada / Sin completar |
 | Skip | Saltar |
+| Next (Course study card, instead of Skip) | Siguiente |
 | Finish | Terminar |
 | Complete | Completar |
 | Next word | Siguiente palabra |
@@ -143,4 +154,10 @@ The conjugation exercise needed names for its parts. Japanese doesn't really hav
 - **Form** is the umbrella term; **base** (the 7 building blocks), **conjugated form** and **variant** are kinds of form. Form labels are Spanish content ("Presente negativo", "Potencial pasado cortés").
 - The entry type is `grammar-verbs`, following the `<area>-<mode>` pattern. `grammar-practice` stays reserved for future grammar-topic exercises.
 - **Decision:** as above (spec: `docs/specs/grammar-verbs.md`, D32).
+
+### 14. Sentence-building terms (V2)
+- The exercise is `grammar-phrases` ("Formar frases"); its data uses **sentence**: `Sentence`, `SentenceSet`, `sentenceSets.ts`. "Phrases" only names the exercise (entry type, folder `phrases`, route `/grammar/:topicId/phrases`), like "verbs" for `grammar-verbs`.
+- The tappable parts are **pieces**; the wrong ones are **fillers** ("badge" clashed with `LevelBadge`).
+- `grammar-practice` is retired: this is the grammar-topic exercise it was reserved for. "Practicar" stays as the button label on a grammar topic.
+- **Decision:** as above (spec: `docs/specs/grammar-phrases.md`, D33).
 

@@ -14,7 +14,7 @@ export const es = {
   grammar: {
     intro: 'Consulta las explicaciones gramaticales organizadas por nivel. Nota: el desarrollo de esta sección está en espera mientras creo el Curso y Vocabulario.',
     practice: 'Practicar',
-    practiceSoon: 'La práctica de gramática llegará pronto.',
+    backToTopic: 'Volver al tema',
     notFoundTitle: 'No encontramos este tema',
     notFoundBody: 'Puede que el enlace no sea correcto o que el tema ya no exista.',
     backToList: 'Volver a gramática',
@@ -43,6 +43,7 @@ export const es = {
       'vocabulary-write': 'Escribir vocabulario',
       'vocabulary-match': 'Relacionar traducciones',
       'grammar-verbs': 'Conjugar verbos',
+      'grammar-phrases': 'Formar frases',
     },
     completed: 'Completada',
     notCompleted: 'Sin completar',
@@ -57,6 +58,8 @@ export const es = {
     learned: 'Aprendida',
     needsStudy: 'Necesito estudiarla',
     skip: 'Saltar',
+    /** Replaces "Saltar" in the Course, where cards have no learned buttons. */
+    next: 'Siguiente',
     finish: 'Terminar',
   },
   write: {
@@ -93,6 +96,20 @@ export const es = {
     yourAnswer: 'Tu respuesta fue:',
     noAnswer: '¡No respondiste nada!',
     next: 'Siguiente verbo',
+    finish: 'Terminar',
+  },
+  phrases: {
+    progress: (current: number, total: number) => `Frase ${current} de ${total}`,
+    prompt: 'Traduce la frase:',
+    compare: 'Compara tu resultado',
+    placedLabel: 'Tu frase',
+    piecesLabel: 'Piezas para elegir',
+    check: 'Comprobar',
+    yourAnswer: 'Esta fue tu respuesta:',
+    correctAnswer: 'Esta es la frase correcta:',
+    disclaimer:
+      'En japonés, la misma frase puede ser traducida de diferentes formas. Esta corrección es orientativa y puede no coincidir aunque tu frase sea correcta.',
+    next: 'Siguiente frase',
     finish: 'Terminar',
   },
   session: {

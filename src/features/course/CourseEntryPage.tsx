@@ -1,18 +1,19 @@
 import type { ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { getCourseEntry, getMarkdown, getVerbSet, getWordSet } from '../../shared/content'
+import { getCourseEntry, getCourseSentenceSet, getMarkdown, getVerbSet, getWordSet } from '../../shared/content'
 import { useProgressActions } from '../../shared/db'
 import { t } from '../../shared/i18n'
 import { Button, Card, Markdown, MessagePage, PageHeader } from '../../shared/ui'
 import { WriteSession } from '../write/WriteSession'
 import { MatchSession } from '../match/MatchSession'
+import { PhraseSession } from '../phrases/PhraseSession'
 import { StudySession } from '../study/StudySession'
 import { useVerbQuestions } from '../verbs/useVerbQuestions'
 import { VerbSession } from '../verbs/VerbSession'
 
 const back = { to: '/course', label: t.course.backToList }
 
-/** `/course/:entryId`: a lesson, or a study, write, match or verbs session, depending on the entry type. */
+/** `/course/:entryId`: a lesson, or a study, write, match, verbs or phrases session, depending on the entry type. */
 export function CourseEntryPage() {
   const { entryId = '' } = useParams()
   const entry = getCourseEntry(entryId)
@@ -53,6 +54,12 @@ export function CourseEntryPage() {
         </div>
       </>
     )
+  }
+
+  if (entry.type === 'grammar-phrases') {
+    const set = getCourseSentenceSet(entry.sentenceSetId)
+    if (!set || set.sentences.length === 0) return empty
+    return <PhraseSession set={set} back={back} onFinish={complete} />
   }
 
   if (entry.type === 'grammar-verbs') return <VerbEntry key={entry.id} entry={entry} onFinish={complete} empty={empty} />
