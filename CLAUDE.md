@@ -54,3 +54,5 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 - [x] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8
 - [x] 10. PWA install + offline caching
 - [x] 11. Deploy to GitHub Pages (`404.html` fallback for deep links)
+
+## Roadmap (V2)
