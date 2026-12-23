@@ -1,6 +1,6 @@
 # Aprende japonés
 
-A small Japanese study app for Spanish speakers: grammar reference, vocabulary groups, a guided course, flashcards and free-hand writing practice. It works offline and can be installed on a phone (PWA). Progress is saved only in your browser.
+A small Japanese study app for Spanish speakers: grammar reference, vocabulary groups, a guided course, flashcards, free-hand writing and translation matching. It works offline and can be installed on a phone (PWA). Progress is saved only in your browser.
 
 **Live:** https://nuriaextremadouro.github.io/learning/
 

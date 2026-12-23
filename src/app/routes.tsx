@@ -4,7 +4,8 @@ import { CourseListPage } from '../features/course/CourseListPage'
 import { DataPage } from '../features/data/DataPage'
 import { GrammarListPage } from '../features/grammar/GrammarListPage'
 import { GrammarTopicPage } from '../features/grammar/GrammarTopicPage'
-import { VocabularyPracticePage } from '../features/practice/VocabularyPracticePage'
+import { VocabularyWritePage } from '../features/write/VocabularyWritePage'
+import { VocabularyMatchPage } from '../features/match/VocabularyMatchPage'
 import { VocabularyStudyPage } from '../features/study/VocabularyStudyPage'
 import { VocabularyGroupPage } from '../features/vocabulary/VocabularyGroupPage'
 import { VocabularyListPage } from '../features/vocabulary/VocabularyListPage'
@@ -21,8 +22,10 @@ export const routes: RouteObject[] = [
       { path: 'vocabulary', element: <VocabularyListPage /> },
       { path: 'vocabulary/:groupId', element: <VocabularyGroupPage /> },
       { path: 'vocabulary/:groupId/study', element: <VocabularyStudyPage /> },
-      { path: 'vocabulary/:groupId/practice/all', element: <VocabularyPracticePage key="all" mode="all" /> },
-      { path: 'vocabulary/:groupId/practice/unlearned', element: <VocabularyPracticePage key="unlearned" mode="unlearned" /> },
+      { path: 'vocabulary/:groupId/write/all', element: <VocabularyWritePage key="all" mode="all" /> },
+      { path: 'vocabulary/:groupId/write/unlearned', element: <VocabularyWritePage key="unlearned" mode="unlearned" /> },
+      { path: 'vocabulary/:groupId/match/all', element: <VocabularyMatchPage key="all" mode="all" /> },
+      { path: 'vocabulary/:groupId/match/unlearned', element: <VocabularyMatchPage key="unlearned" mode="unlearned" /> },
       { path: 'grammar', element: <GrammarListPage /> },
       { path: 'grammar/:topicId', element: <GrammarTopicPage /> },
       { path: 'data', element: <DataPage /> },

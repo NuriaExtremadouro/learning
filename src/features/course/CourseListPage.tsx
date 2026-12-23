@@ -7,7 +7,8 @@ import { PageHeader, StateCheckbox } from '../../shared/ui'
 const icons: Record<CourseEntryType, string> = {
   'grammar-lesson': '📖',
   'vocabulary-study': '🃏',
-  'vocabulary-practice': '✏️',
+  'vocabulary-write': '✏️',
+  'vocabulary-match': '🧩',
 }
 
 const rowAction =

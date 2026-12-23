@@ -4,7 +4,8 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 
 ## Goals
 - Three sections: Grammar (reference), Vocabulary (large word groups), Course (guided path mixing grammar and small hand-picked word sets).
-- Practice writing vocabulary by free hand-drawing on a canvas (touch, mouse, stylus). The user judges their own writing.
+- Write vocabulary by free hand-drawing on a canvas (touch, mouse, stylus). The user judges their own writing.
+- Match words with their translation (multiple choice).
 - Remember what the user has learned (vocabulary words) and completed (Course entries).
 - Works on desktop and mobile; installable as a PWA. Offline support is nice-to-have, not a blocker.
 
@@ -50,9 +51,10 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 - [x] 5. Vocabulary section: [vocabulary-section](docs/specs/vocabulary-section.md)
 - [x] 6. Course section: [course-section](docs/specs/course-section.md)
 - [x] 7. Vocabulary Study mode: [vocabulary-study](docs/specs/vocabulary-study.md)
-- [x] 8. Vocabulary Practice mode: [vocabulary-practice](docs/specs/vocabulary-practice.md)
+- [x] 8. Vocabulary Write mode (called Practice until V2): [vocabulary-write](docs/specs/vocabulary-write.md)
 - [x] 9. Progress storage (Dexie) + JSON export/import: persist word learned state and Course entry completion, replacing the temporary state from steps 5-8
 - [x] 10. PWA install + offline caching
 - [x] 11. Deploy to GitHub Pages (`404.html` fallback for deep links)
 
 ## Roadmap (V2)
+- [ ] 1. Rename Practice to Write and add Vocabulary Match mode: [vocabulary-match](docs/specs/vocabulary-match.md)

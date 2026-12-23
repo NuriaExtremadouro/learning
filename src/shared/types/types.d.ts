@@ -60,7 +60,8 @@ type CourseEntry =
   /** Renders `content/course/lessons/<id>/<lang>.md`. */
   | (CourseEntryBase & { type: 'grammar-lesson' })
   | (CourseEntryBase & { type: 'vocabulary-study'; wordSetId: string })
-  | (CourseEntryBase & { type: 'vocabulary-practice'; wordSetId: string })
+  | (CourseEntryBase & { type: 'vocabulary-write'; wordSetId: string })
+  | (CourseEntryBase & { type: 'vocabulary-match'; wordSetId: string })
 
 type CourseEntryType = CourseEntry['type']
 
@@ -117,11 +118,11 @@ type DrawingCanvasHandle = {
   toDataURL: () => string
 }
 
-// Practice
+// Write
 
 type Preview = { id: number; src: string }
 
-type PracticeState = {
+type WriteState = {
   /** Position in the (shuffled) word list. */
   index: number
   phase: 'drawing' | 'revealed'
@@ -130,12 +131,24 @@ type PracticeState = {
   nextId: number
 }
 
-type PracticeAction =
+type WriteAction =
   | { type: 'drawNext'; src: string }
   | { type: 'deletePreview'; id: number }
   /** `pendingSrc`: what is still on the canvas, kept as the last character. */
   | { type: 'done'; pendingSrc?: string }
   | { type: 'nextWord' }
+
+// Match
+
+/** Language the question word is shown in. The options are in the other one. */
+type MatchLanguage = 'es' | 'ja'
+
+type MatchQuestion = {
+  word: Word
+  language: MatchLanguage
+  /** The question word plus up to three wrong words, shuffled. The right one has `word.id`. */
+  options: Word[]
+}
 
 // UI
 

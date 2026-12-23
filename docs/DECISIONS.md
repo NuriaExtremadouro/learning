@@ -47,7 +47,7 @@ To get something functional first. To limit rework: all progress access goes thr
 Plan with a stronger model (Opus 5.5, or Sonnet 5.5 at high effort) because plans fix the data shape. Implement with Sonnet 5.5 at low or medium effort. Raise effort for design-heavy pieces such as the drawing canvas.
 
 **D13. Naming decisions from the glossary** (Accepted, 2026-12-21)
-Words are learned / not learned; Course entries are completed / not completed; "Study" means only the flashcard mode. Buttons: "Practice unlearned", card back "Learned" / "Needs study". Entry types: `grammar-lesson`, `vocabulary-study`, `vocabulary-practice`. Kanji is optional on a word. One constant language (`es`); UI text is Spanish from a dictionary. Details in `docs/glossary.md`.
+Words are learned / not learned; Course entries are completed / not completed; "Study" means only the flashcard mode. Buttons: "Practice unlearned", card back "Learned" / "Needs study". Entry types: `grammar-lesson`, `vocabulary-study`, `vocabulary-practice`. (Practice was renamed to Write in D31.) Kanji is optional on a word. One constant language (`es`); UI text is Spanish from a dictionary. Details in `docs/glossary.md`.
 
 **D14. Course completion: the Complete button and the checkbox** (Accepted, 2026-12-21)
 "Complete" at the end of a grammar lesson marks the entry as completed. The checkbox in the Course list also toggles it both ways, so users can skip lessons or flag weak ones.
@@ -72,7 +72,7 @@ Markdown and titles mix Spanish and Japanese. Marking them `lang="ja"` would mak
 `src/shared/db/progressStore.ts` holds learned words and completed Course entries, keyed by their content ids. Every change is written through a `ProgressRepository` (`load`/`save` of a `ProgressSnapshot`). For now it's in memory, so state survives navigation but not a reload. In step 9, a Dexie repository replaces it via `setProgressRepository`, and the snapshot doubles as the JSON export/import format. Components use only the hooks in `src/shared/db/index.ts`.
 Open for step 7: Course word-set words have their own ids. Should "Learned" in a Course study session share state with the Vocabulary section?
 
-**D20. Study and Practice session behaviour** (Accepted, 2026-12-21)
+**D20. Study and Practice session behaviour** (Accepted, 2026-12-21; Practice is Write since D31, which also adds Match)
 - Words are shuffled once when a session starts. "Practice unlearned" picks its words at that moment.
 - "Aprendida" / "Necesito estudiarla" set the word's state to the answer and move to the next card.
 - In the Course, the card buttons store nothing (no shared state with Vocabulary). Finishing any Course entry (lesson, study or practice) marks it as completed.
@@ -133,7 +133,7 @@ Screen tests broke with every UI redesign, and tests mixed in with source files 
 - `src/test/__tests__/structure.test.ts` fails on any test file outside a `__tests__/` folder.
 
 **D29. Unique word ids and meanings** (Accepted, 2026-12-22)
-Study and Practice show the meaning as the prompt, so it must point to exactly one word.
+Study and Write show the meaning as the prompt, and Match shows it as a question or an answer option, so it must point to exactly one word.
 - Word ids are unique across `words.ts` and all word sets.
 - Spanish meanings are unique within `words.ts` and within each word set. A word set may repeat a Vocabulary word, since the two never share a session.
 - Checked in `content.test.ts`.
@@ -144,3 +144,16 @@ A single large `CLAUDE.md` loads everything in every session. Split rules keep t
 - Topic files (`storage`, `testing`, `types`, `ui`, `routing`, `words-content`) use `paths:` globs, so they load only when Claude works on matching files.
 - Rules point to D-entries instead of repeating them. A rule that tooling can check also gets a test or lint guard (D27, D28, D29).
 - `.claude/` is committed (shared project config), except `settings.local.json`.
+
+## V2
+
+**D31. Practice renamed to Write; Match mode** (Accepted, 2026-12-23)
+"Practice" was too generic once a second vocabulary exercise existed. Spec: `docs/specs/vocabulary-match.md`.
+- The drawing session is Write mode: folder `src/features/write/`, entry type `vocabulary-write`, routes `.../write/{all,unlearned}`. "Practice" stays reserved for grammar exercises (`grammar-practice`).
+- Course entry ids were renamed too (`introduction-practice` -> `introduction-write`). No migration: nobody used the app yet. Rows stored under old ids stay in IndexedDB, unused.
+- Match mode lives in `src/features/match/`. `buildMatchQuestions` (pure, tested) builds the whole session at the start: question order, a random language per question and shuffled options. They stay fixed, so the session can't change under the user.
+- Wrong options come from a `pool`: the whole vocabulary group (even in "Match unlearned") or the Course word set. A wrong option never shares kanji, kana or meaning with the question word. Japanese options never share kanji or kana with each other, Spanish options never share a meaning.
+- If the pool runs out, fewer options show (down to only the right one). Nothing is repeated.
+- Japanese questions show only the kanji (kana when there is none), to keep the exercise harder.
+- New theme tokens `error-100` / `error-600` for wrong answers; coral is the button colour, so it would read as a normal button. Right answers use the existing mint tokens.
+

@@ -8,7 +8,7 @@ paths:
 
 - Word ids are unique across `words.ts` and every word set.
 - Spanish meanings are unique within `words.ts`, and within each word set (a word set may repeat a Vocabulary word).
-  Why: the meaning must unequivocally tell the user which Japanese word they should write when practicing.
+  Why: the meaning must unequivocally tell the user which Japanese word they should write (Write mode) or pick (Match mode).
 - `kanji` is omitted for kana-only words.
 - Every Vocabulary word (`words.ts`) has a level and a section tag. Word-set words have neither.
 - Use only existing tag ids.

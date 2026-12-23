@@ -3,12 +3,13 @@ import { getCourseEntry, getMarkdown, getWordSet } from '../../shared/content'
 import { useProgressActions } from '../../shared/db'
 import { t } from '../../shared/i18n'
 import { Button, Card, Markdown, MessagePage, PageHeader } from '../../shared/ui'
-import { PracticeSession } from '../practice/PracticeSession'
+import { WriteSession } from '../write/WriteSession'
+import { MatchSession } from '../match/MatchSession'
 import { StudySession } from '../study/StudySession'
 
 const back = { to: '/course', label: t.course.backToList }
 
-/** `/course/:entryId`: a lesson, a study session or a practice session, depending on the entry type. */
+/** `/course/:entryId`: a lesson, or a study, write or match session, depending on the entry type. */
 export function CourseEntryPage() {
   const { entryId = '' } = useParams()
   const entry = getCourseEntry(entryId)
@@ -54,9 +55,12 @@ export function CourseEntryPage() {
     )
   }
 
-  return entry.type === 'vocabulary-study' ? (
-    <StudySession words={words} back={back} onFinish={complete} />
-  ) : (
-    <PracticeSession words={words} back={back} onFinish={complete} />
-  )
+  switch (entry.type) {
+    case 'vocabulary-study':
+      return <StudySession words={words} back={back} onFinish={complete} />
+    case 'vocabulary-write':
+      return <WriteSession words={words} back={back} onFinish={complete} />
+    case 'vocabulary-match':
+      return <MatchSession words={words} back={back} onFinish={complete} />
+  }
 }

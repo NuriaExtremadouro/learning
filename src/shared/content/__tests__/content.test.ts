@@ -30,7 +30,7 @@ describe('content', () => {
     expect(duplicates(allIds)).toEqual([])
   })
 
-  // The meaning is the prompt in Study and Practice, so it must point to a single word (D29).
+  // The meaning is the prompt in Study and Write, and an answer in Match, so it must point to a single word (D29).
   // Per list: a word set may repeat a Vocabulary word, but no list may repeat a meaning.
   it('has unique Spanish meanings in words.ts and inside each word set (D29)', () => {
     expect(duplicates(vocabularyWords.map((word) => word.meaning.es))).toEqual([])

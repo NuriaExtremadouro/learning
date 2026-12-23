@@ -15,5 +15,5 @@ The app will have three sections: Grammar, Vocabulary and Course. This defines h
 - Each word in the group will show the Spanish meaning with the Japanese writing below it in smaller print: the kanji, or the kana if the word has no kanji.
 - Each word in the group will have a checkbox to mark the word as learned or not. Below the checkbox, a small text that reads "Learned"/"Not learned" based on the checkbox state. Default to "Not learned" (unchecked).
 - The word containers aren't interactive. Only the checkbox is, changing the text below it.
-- Below the list of words in a group, three buttons that do nothing yet: Study, Practice all, Practice unlearned.
+- Below the list of words in a group, three buttons that do nothing yet: Study, Write all, Write unlearned (Match all and Match unlearned were added in V2).
 - At the top of the list of words in a group, a button to navigate back to the list of vocabulary groups.

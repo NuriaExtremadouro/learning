@@ -60,11 +60,17 @@ export function VocabularyGroupPage() {
       </ul>
       <div className="mt-6 grid gap-3">
         <ButtonLink to="study">{t.vocabulary.study}</ButtonLink>
-        <ButtonLink to="practice/all" variant="secondary">
-          {t.vocabulary.practiceAll}
+        <ButtonLink to="write/all" variant="secondary">
+          {t.vocabulary.writeAll}
         </ButtonLink>
-        <ButtonLink to="practice/unlearned" variant="secondary">
-          {t.vocabulary.practiceUnlearned}
+        <ButtonLink to="write/unlearned" variant="secondary">
+          {t.vocabulary.writeUnlearned}
+        </ButtonLink>
+        <ButtonLink to="match/all" variant="secondary">
+          {t.vocabulary.matchAll}
+        </ButtonLink>
+        <ButtonLink to="match/unlearned" variant="secondary">
+          {t.vocabulary.matchUnlearned}
         </ButtonLink>
       </div>
     </>

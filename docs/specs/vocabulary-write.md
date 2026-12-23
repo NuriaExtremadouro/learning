@@ -1,18 +1,18 @@
 # Scope
 
-Describing the behavior of the Practice mode for learning vocabulary.
+Describing the behavior of the Write mode for learning vocabulary (called Practice mode until V2, see [vocabulary-match](vocabulary-match.md)).
 
 # Background
 
-Both the Vocabulary and Course sections require practicing vocabulary. The UI must look the same for both cases, only changing the words that will be practiced. Practicing involves free hand-drawing the Japanese kanji/kana, but corrections will be up to the user.
+Both the Vocabulary and Course sections require writing vocabulary. The UI must look the same for both cases, only changing the words that will be written. Writing involves free hand-drawing the Japanese kanji/kana, but corrections will be up to the user.
 
 # Implementation details
 
-## For Vocabulary section -> Practice all
+## For Vocabulary section -> Write all
 
-- When the "Practice all" button is pressed at the bottom of a vocabulary group, start the practice.
-- All words in the vocabulary group are included in the practice session.
-- The words in the group will be randomized for the practice session.
+- When the "Write all" button is pressed at the bottom of a vocabulary group, start the session.
+- All words in the vocabulary group are included in the session.
+- The words in the group will be randomized for the session.
 - At the top of the screen, some sort of navigation button to return to the vocabulary group.
 - Below it, show the Spanish meaning. This is the word that the user needs to write in Japanese one character at a time.
 - Below the word, a white drawing area to write a single character in it. The drawing area is visually split in four equal parts, like a grid. It's only visual, for drawing reference.
@@ -24,12 +24,12 @@ Both the Vocabulary and Course sections require practicing vocabulary. The UI mu
 - When reaching the final word, the "Next word" button becomes a "Finish" button that takes the user back to the vocabulary group.
 - No need to worry about warnings when clicking "Next word", "Clear", "Done", "Finish" or navigating back to the group list.
 
-## For Vocabulary section -> Practice unlearned
+## For Vocabulary section -> Write unlearned
 
 - The behaviour will be the same as the Vocabulary section. Only the words used for the randomization change. The ones picked will be those that aren't marked as learned (checkbox unchecked). As of now, since no state is saved, the words will be the same, and that's ok. It's fine if the filtering needs to wait for later.
 
 ## For Course section
 
 - The behaviour will be the same as the Vocabulary section. Only the words used for the randomization change. And the navigation (it navigates back to the Course page, not to a vocabulary list).
-- This "Practice mode" will trigger from Course buttons that are of type `vocabulary-practice`.
+- This "Write mode" will trigger from Course buttons that are of type `vocabulary-write`.
 - Finishing the session (last word) marks the Course entry as completed and returns to the Course list.

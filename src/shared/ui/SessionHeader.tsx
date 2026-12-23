@@ -9,7 +9,7 @@ type SessionHeaderProps = {
   progressLabel: string
 }
 
-/** Top of a Study or Practice session: back link, position and a progress bar. */
+/** Top of a Study, Write or Match session: back link, position and a progress bar. */
 export function SessionHeader({ back, current, total, progressLabel }: SessionHeaderProps) {
   return (
     <div className="mb-6">

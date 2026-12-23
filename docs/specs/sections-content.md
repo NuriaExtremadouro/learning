@@ -27,4 +27,4 @@ The app will have three sections: Grammar, Vocabulary and Course. Each section w
 
 - It will mix the types of content used for Grammar and Vocabulary.
 - Course vocabulary is hand-picked: small sets (e.g. about 10 words) chosen to be used together with the grammar lessons and exercises of that Course entry. They are not the same as the large Vocabulary groups, and they define their own words (they don't reference words from the Vocabulary section).
-- It should be possible to define a learning roadmap that mixes different types of content. E.g. vocabulary, vocabulary practice (same as vocabulary, just different UI), grammar lesson (markdown), grammar practice (same as the future grammar exercises).
+- It should be possible to define a learning roadmap that mixes different types of content. E.g. vocabulary, vocabulary write (same as vocabulary, just different UI), grammar lesson (markdown), grammar practice (same as the future grammar exercises).

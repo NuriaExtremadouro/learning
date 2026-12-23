@@ -1,10 +1,10 @@
-export const initialPracticeState: PracticeState = { index: 0, phase: 'drawing', previews: [], nextId: 1 }
+export const initialWriteState: WriteState = { index: 0, phase: 'drawing', previews: [], nextId: 1 }
 
-function addPreview(state: PracticeState, src: string): PracticeState {
+function addPreview(state: WriteState, src: string): WriteState {
   return { ...state, previews: [...state.previews, { id: state.nextId, src }], nextId: state.nextId + 1 }
 }
 
-export function practiceReducer(state: PracticeState, action: PracticeAction): PracticeState {
+export function writeReducer(state: WriteState, action: WriteAction): WriteState {
   switch (action.type) {
     case 'drawNext':
       return state.phase === 'drawing' ? addPreview(state, action.src) : state

@@ -17,6 +17,10 @@
   --color-mint-100: #ddf5ec;
   --color-mint-400: #7fd1b3;
 
+  /* Wrong answers (Match). Not coral, which is the button colour. */
+  --color-error-100: #fde4e2;
+  --color-error-600: #b3261e;
+
   --color-n5-bg: #ddf5ec;
   --color-n5-fg: #2a7259;
   --color-n4-bg: #e0efff;

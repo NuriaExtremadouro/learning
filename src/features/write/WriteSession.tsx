@@ -4,9 +4,9 @@ import { Button, Card, JapaneseWord, SessionHeader, useFocusAfterChange } from '
 import { shuffle } from '../../shared/utils/shuffle'
 import { CharacterTile } from '../drawing/CharacterTile'
 import { DrawingCanvas } from '../drawing/DrawingCanvas'
-import { initialPracticeState, practiceReducer } from './practiceReducer'
+import { initialWriteState, writeReducer } from './writeReducer'
 
-type PracticeSessionProps = {
+type WriteSessionProps = {
   /** At least one word. Shuffled once when the session starts. */
   words: Word[]
   back: { to: string; label: string }
@@ -15,9 +15,9 @@ type PracticeSessionProps = {
 }
 
 /** Free-hand writing session shared by the Vocabulary and Course sections. The user judges their own writing. */
-export function PracticeSession({ words, back, onFinish }: PracticeSessionProps) {
+export function WriteSession({ words, back, onFinish }: WriteSessionProps) {
   const [queue] = useState(() => shuffle(words))
-  const [state, dispatch] = useReducer(practiceReducer, initialPracticeState)
+  const [state, dispatch] = useReducer(writeReducer, initialWriteState)
   const [hasDrawing, setHasDrawing] = useState(false)
   const canvas = useRef<DrawingCanvasHandle>(null)
   const focus = useFocusAfterChange<HTMLDivElement>([state.index, state.phase])
@@ -56,13 +56,13 @@ export function PracticeSession({ words, back, onFinish }: PracticeSessionProps)
         back={back}
         current={state.index + 1}
         total={queue.length}
-        progressLabel={t.practice.progress(state.index + 1, queue.length)}
+        progressLabel={t.write.progress(state.index + 1, queue.length)}
       />
 
       <Card className="text-center">
         <div ref={focus.ref} tabIndex={-1} className="space-y-4 rounded-xl outline-none">
           <div>
-            <p className="text-sm font-medium text-ink-soft">{t.practice.prompt}</p>
+            <p className="text-sm font-medium text-ink-soft">{t.write.prompt}</p>
             <h1 className="text-3xl font-bold">{localize(word.meaning)}</h1>
           </div>
           {revealed && (
@@ -76,22 +76,22 @@ export function PracticeSession({ words, back, onFinish }: PracticeSessionProps)
       {revealed ? (
         <>
           <div className="mt-6">
-            <Button onClick={nextWord}>{isLast ? t.practice.finish : t.practice.nextWord}</Button>
+            <Button onClick={nextWord}>{isLast ? t.write.finish : t.write.nextWord}</Button>
           </div>
           <section aria-labelledby="your-characters" className="mt-6 space-y-3">
             <h2 id="your-characters" className="font-semibold">
-              {t.practice.yourCharacters}
+              {t.write.yourCharacters}
             </h2>
             {state.previews.length > 0 ? (
               <ol className="flex flex-wrap gap-3">
                 {state.previews.map((preview, position) => (
                   <li key={preview.id}>
-                    <CharacterTile src={preview.src} label={t.practice.characterLabel(position + 1)} size="large" />
+                    <CharacterTile src={preview.src} label={t.write.characterLabel(position + 1)} size="large" />
                   </li>
                 ))}
               </ol>
             ) : (
-              <p className="text-ink-soft">{t.practice.nothingDrawn}</p>
+              <p className="text-ink-soft">{t.write.nothingDrawn}</p>
             )}
           </section>
         </>
@@ -101,31 +101,31 @@ export function PracticeSession({ words, back, onFinish }: PracticeSessionProps)
             <DrawingCanvas
               key={state.index}
               ref={canvas}
-              label={t.practice.canvasLabel}
+              label={t.write.canvasLabel}
               onDrawingChange={setHasDrawing}
             />
           </div>
           <div className="mt-4 grid gap-3">
             <Button variant="secondary" onClick={drawNext} disabled={!hasDrawing}>
-              {t.practice.drawNext}
+              {t.write.drawNext}
             </Button>
-            <Button onClick={done}>{t.practice.done}</Button>
+            <Button onClick={done}>{t.write.done}</Button>
             <Button variant="ghost" onClick={() => canvas.current?.clear()} disabled={!hasDrawing}>
-              {t.practice.clear}
+              {t.write.clear}
             </Button>
           </div>
           {state.previews.length > 0 && (
-            <ol aria-label={t.practice.yourCharacters} className="mt-6 flex flex-wrap gap-4">
+            <ol aria-label={t.write.yourCharacters} className="mt-6 flex flex-wrap gap-4">
               {state.previews.map((preview, position) => (
                 <li key={preview.id} className="relative flex flex-col items-center gap-1">
-                  <CharacterTile src={preview.src} label={t.practice.characterLabel(position + 1)} size="small" />
+                  <CharacterTile src={preview.src} label={t.write.characterLabel(position + 1)} size="small" />
                   <span aria-hidden="true" className="text-xs font-medium text-ink-soft">
                     {position + 1}
                   </span>
                   <button
                     type="button"
                     onClick={() => dispatch({ type: 'deletePreview', id: preview.id })}
-                    aria-label={t.practice.deleteCharacter(position + 1)}
+                    aria-label={t.write.deleteCharacter(position + 1)}
                     className="absolute -top-3 -right-3 flex size-9 items-center justify-center rounded-full border border-coral-100 bg-surface text-lg text-coral-700 shadow-soft hover:bg-coral-50 focus-visible:outline-2 focus-visible:outline-coral-600"
                   >
                     ×

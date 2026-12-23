@@ -39,7 +39,8 @@ export const wordSets: WordSet[] = [
 export const courseEntries: CourseEntry[] = [
   { id: 'presentarse', type: 'grammar-lesson', title: { es: 'Presentarse' } },
   { id: 'presentaciones-estudio', type: 'vocabulary-study', title: { es: 'Vocabulario: presentaciones' }, wordSetId: 'presentaciones' },
-  { id: 'presentaciones-practica', type: 'vocabulary-practice', title: { es: 'Práctica: presentaciones' }, wordSetId: 'presentaciones' },
+  { id: 'presentaciones-escritura', type: 'vocabulary-write', title: { es: 'Escritura: presentaciones' }, wordSetId: 'presentaciones' },
+  { id: 'presentaciones-relacionar', type: 'vocabulary-match', title: { es: 'Relacionar: presentaciones' }, wordSetId: 'presentaciones' },
 ]
 
 export const markdownFiles: Record<string, string> = {

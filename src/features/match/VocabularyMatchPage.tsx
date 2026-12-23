@@ -4,14 +4,14 @@ import { getVocabularyGroup } from '../../shared/content'
 import { useProgressStore } from '../../shared/db'
 import { t } from '../../shared/i18n'
 import { MessagePage } from '../../shared/ui'
-import { PracticeSession } from './PracticeSession'
+import { MatchSession } from './MatchSession'
 
-type VocabularyPracticePageProps = {
-  /** "unlearned" practises only the words not marked as learned when the session starts. */
+type VocabularyMatchPageProps = {
+  /** "unlearned" asks only the words not marked as learned when the session starts. */
   mode: 'all' | 'unlearned'
 }
 
-export function VocabularyPracticePage({ mode }: VocabularyPracticePageProps) {
+export function VocabularyMatchPage({ mode }: VocabularyMatchPageProps) {
   const { groupId = '' } = useParams()
   const group = getVocabularyGroup(groupId)
   const navigate = useNavigate()
@@ -41,5 +41,6 @@ export function VocabularyPracticePage({ mode }: VocabularyPracticePageProps) {
     )
   }
 
-  return <PracticeSession words={words} back={back} onFinish={() => navigate(back.to)} />
+  // Wrong options come from the whole group, even when only the unlearned words are asked.
+  return <MatchSession words={words} pool={group.words} back={back} onFinish={() => navigate(back.to)} />
 }

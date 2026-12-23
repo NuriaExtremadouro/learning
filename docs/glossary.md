@@ -14,12 +14,13 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Vocabulary group | Words sharing a level and a tag (N5 > Verbs). Usually large (tens of words) | list, set |
 | Word | One vocabulary item: Spanish meaning, kana, optional kanji, level, tags | entry, term |
 | Study mode | Flashcard session (front: meaning, back: Japanese) | learning mode |
-| Practice mode | Free-hand drawing session | writing mode |
+| Write mode | Free-hand drawing session (called Practice mode until V2) | practice mode |
+| Match mode | Multiple-choice session: pick the translation of a word among up to four options | quiz, test |
 | Word state | Learning state of a word (learned/not learned) |  |
 | Course entry state | Learning state of a course entry (completed/not completed) |  |
 | Grammar topic | One item of the Grammar section: a title and a markdown explanation. A reference, with no state | lesson, rule, article |
 | Course entry | One item of the Course list; has a type | part, topic, item |
-| Entry type | `grammar-lesson` (renders markdown), `vocabulary-study`, `vocabulary-practice`; later `grammar-practice` | `grammar-study` |
+| Entry type | `grammar-lesson` (renders markdown), `vocabulary-study`, `vocabulary-write`, `vocabulary-match`; later `grammar-practice` | `grammar-study` |
 
 ## Spanish UI labels (proposed, edit freely)
 
@@ -28,8 +29,13 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Grammar / Vocabulary / Course | Gramática / Vocabulario / Curso |
 | Back | Volver |
 | Study | Estudiar |
-| Practice all | Practicar todo |
-| Practice unlearned | Practicar no aprendidas |
+| Write all | Escribir todas |
+| Write unlearned | Escribir no aprendidas |
+| Match all | Relacionar todas |
+| Match unlearned | Relacionar no aprendidas |
+| Match prompt | Elige la traducción correcta: |
+| Correct / Wrong (Match result) | ¡Correcto! / ¡Fallaste! |
+| Course type: write / match | Escribir vocabulario / Relacionar traducciones |
 | Flip | Girar tarjeta |
 | Learned / Needs study (card) | Aprendida / Necesito estudiarla |
 | Learned / Not learned (word state) | Aprendida / No aprendida |
@@ -114,3 +120,8 @@ Specs name buttons in English ("Study", "Practice all", "Draw next"). The app is
 Seen: "Next word", "Next", "Draw next", "Skip", "Finish", "Complete", "back".
 - Recommendation: Practice uses "Next word" / "Finish"; Study uses "Skip" / "Finish"; Course lessons use "Complete"; "Back" everywhere else.
 - **Decision:** Go with your recommendation. As for Spanish texts, same as Decision 10: pick your own.
+
+### 12. Practice mode renamed to Write; new Match mode (V2)
+"Practice" was too generic once a second vocabulary exercise existed.
+- The drawing session is **Write mode** (`vocabulary-write`, buttons "Write all" / "Write unlearned"). The multiple-choice session is **Match mode** (`vocabulary-match`). "Practice" stays reserved for future grammar exercises (`grammar-practice`).
+- **Decision:** rename (spec: `docs/specs/vocabulary-match.md`, D31). Older items above keep the old names as history.

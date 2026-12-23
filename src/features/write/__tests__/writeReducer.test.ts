@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { initialPracticeState, practiceReducer } from '../practiceReducer'
+import { initialWriteState, writeReducer } from '../writeReducer'
 
-const run = (...actions: PracticeAction[]): PracticeState => actions.reduce(practiceReducer, initialPracticeState)
+const run = (...actions: WriteAction[]): WriteState => actions.reduce(writeReducer, initialWriteState)
 
-describe('practiceReducer', () => {
+describe('writeReducer', () => {
   it('stores each "draw next" as a numbered preview, in order', () => {
     const state = run({ type: 'drawNext', src: 'a' }, { type: 'drawNext', src: 'b' })
     expect(state.previews).toEqual([
