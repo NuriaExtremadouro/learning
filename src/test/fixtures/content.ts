@@ -41,6 +41,67 @@ export const courseEntries: CourseEntry[] = [
   { id: 'presentaciones-estudio', type: 'vocabulary-study', title: { es: 'Vocabulario: presentaciones' }, wordSetId: 'presentaciones' },
   { id: 'presentaciones-escritura', type: 'vocabulary-write', title: { es: 'Escritura: presentaciones' }, wordSetId: 'presentaciones' },
   { id: 'presentaciones-relacionar', type: 'vocabulary-match', title: { es: 'Relacionar: presentaciones' }, wordSetId: 'presentaciones' },
+  {
+    id: 'verbos-basicos',
+    type: 'grammar-verbs',
+    title: { es: 'Conjugar: básicos' },
+    verbSetIds: ['verbos'],
+    forms: ['present', 'negative'],
+    questionCount: 5,
+  },
+]
+
+// Small conjugation rules: enough to test the mechanics. The real rules are checked in content.test.ts.
+const row = (ending: string, b: [string | null, string, string, string, string, string, string]): VerbEnding => ({
+  ending,
+  bases: { 1: b[0], 2: b[1], 3: b[2], 4: b[3], 5: b[4], te: b[5], ta: b[6] },
+})
+
+export const verbBases: VerbBases = {
+  ichidan: { kana: [row('る', ['', '', 'る', 'れ', 'よう', 'て', 'た'])] },
+  godan: {
+    kana: [row('く', ['か', 'き', 'く', 'け', 'こう', 'いて', 'いた']), row('む', ['ま', 'み', 'む', 'め', 'もう', 'んで', 'んだ'])],
+  },
+  suru: { kana: [row('する', ['し', 'し', 'する', 'すれ', 'しよう', 'して', 'した'])] },
+  kuru: {
+    kana: [row('くる', ['こ', 'き', 'くる', 'くれ', 'こよう', 'きて', 'きた'])],
+    kanji: [row('来る', ['来', '来', '来る', '来れ', '来よう', '来て', '来た'])],
+  },
+  iku: { kana: [row('く', ['か', 'き', 'く', 'け', 'こう', 'って', 'った'])] },
+  aru: { kana: [row('ある', [null, 'あり', 'ある', 'あれ', 'あろう', 'あって', 'あった'])] },
+  irassharu: { kana: [row('る', ['ら', 'い', 'る', 'れ', 'ろう', 'って', 'った'])] },
+  kudasaru: { kana: [row('る', ['ら', 'い', 'る', 'れ', 'ろう', 'って', 'った'])] },
+}
+
+export const verbForms: VerbForm[] = [
+  { id: 'base-1', label: { es: 'Base 1' }, rule: { base: '1' } },
+  { id: 'present', label: { es: 'Presente' }, rule: { base: '3' } },
+  {
+    id: 'negative',
+    label: { es: 'Presente negativo' },
+    rule: { base: '1', suffix: 'ない' },
+    byType: { aru: { replaceEnding: 'ある', with: 'ない' } },
+  },
+  { id: 'polite-present', label: { es: 'Presente cortés' }, rule: { base: '2', suffix: 'ます' } },
+  {
+    id: 'potential',
+    label: { es: 'Potencial' },
+    rule: { base: '4', suffix: 'る' },
+    byType: { ichidan: { base: '1', suffix: 'られる' }, kuru: { base: '1', suffix: 'られる' }, aru: null },
+  },
+  { id: 'potential-negative', label: { es: 'Potencial negativo' }, derived: { of: 'potential', as: 'negative' } },
+]
+
+export const verbSets: VerbSet[] = [
+  {
+    id: 'verbos',
+    verbs: [
+      { id: 'taberu-v', meaning: { es: 'comer' }, kana: 'たべる', kanji: '食べる', type: 'ichidan' },
+      { id: 'kaku', meaning: { es: 'escribir' }, kana: 'かく', kanji: '書く', type: 'godan' },
+      { id: 'kuru', meaning: { es: 'venir' }, kana: 'くる', kanji: '来る', type: 'kuru' },
+      { id: 'aru', meaning: { es: 'haber' }, kana: 'ある', type: 'aru' },
+    ],
+  },
 ]
 
 export const markdownFiles: Record<string, string> = {

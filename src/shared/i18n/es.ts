@@ -42,6 +42,7 @@ export const es = {
       'vocabulary-study': 'Estudio de vocabulario',
       'vocabulary-write': 'Escribir vocabulario',
       'vocabulary-match': 'Relacionar traducciones',
+      'grammar-verbs': 'Conjugar verbos',
     },
     completed: 'Completada',
     notCompleted: 'Sin completar',
@@ -78,6 +79,20 @@ export const es = {
     correct: '¡Correcto!',
     wrong: '¡Fallaste!',
     nextWord: 'Siguiente palabra',
+    finish: 'Terminar',
+  },
+  verbs: {
+    progress: (current: number, total: number) => `Verbo ${current} de ${total}`,
+    /** "Usando kanji o kana, escribe {verb} ({meaning}) en {form}:" - the verb is rendered apart, with lang="ja". */
+    promptStart: 'Usando kanji o kana, escribe',
+    promptEnd: (meaning: string, form: string) => `(${meaning}) en ${form}:`,
+    answerLabel: 'Tu respuesta',
+    check: 'Comprobar',
+    correct: '¡Correcto!',
+    wrong: '¡Fallaste!',
+    yourAnswer: 'Tu respuesta fue:',
+    noAnswer: '¡No respondiste nada!',
+    next: 'Siguiente verbo',
     finish: 'Terminar',
   },
   session: {

@@ -1,6 +1,6 @@
 
 /** Kanji large (strokes readable) with kana below; kana large when the word has no kanji. */
-export function JapaneseWord({ word }: { word: Word }) {
+export function JapaneseWord({ word }: { word: Pick<Word, 'kana' | 'kanji'> }) {
   if (!word.kanji) {
     return (
       <p lang="ja" className="text-5xl leading-tight font-medium">

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { localize, t } from '../../shared/i18n'
 import { Button, Card, SessionHeader, useFocusAfterChange } from '../../shared/ui'
-import { buildMatchQuestions, japaneseText } from './matchQuestions'
+import { japaneseText } from '../../shared/utils/japaneseText'
+import { buildMatchQuestions } from './matchQuestions'
 
 type MatchSessionProps = {
   /** The words asked, at least one. Shuffled once when the session starts. */

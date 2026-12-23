@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildMatchQuestions, japaneseText, OPTION_COUNT } from '../matchQuestions'
+import { buildMatchQuestions, OPTION_COUNT } from '../matchQuestions'
 
 function seeded(seed: number) {
   return () => {
@@ -95,12 +95,5 @@ describe('buildMatchQuestions', () => {
     expect(buildMatchQuestions([mizu], undefined, seeded(1))[0].options).toEqual([mizu])
     // 家 and its homophone leave nothing else to choose from.
     expect(buildMatchQuestions([ie], [ie, uchi], seeded(1))[0].options).toEqual([ie])
-  })
-})
-
-describe('japaneseText', () => {
-  it('prefers kanji and falls back to kana', () => {
-    expect(japaneseText(ie)).toBe('家')
-    expect(japaneseText(hai)).toBe('はい')
   })
 })

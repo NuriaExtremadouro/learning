@@ -57,4 +57,5 @@ A Japanese study app (grammar, vocabulary, a guided course, free-hand writing pr
 - [x] 11. Deploy to GitHub Pages (`404.html` fallback for deep links)
 
 ## Roadmap (V2)
-- [ ] 1. Rename Practice to Write and add Vocabulary Match mode: [vocabulary-match](docs/specs/vocabulary-match.md)
+- [x] 1. Rename Practice to Write and add Vocabulary Match mode: [vocabulary-match](docs/specs/vocabulary-match.md)
+- [x] 2. Verb conjugation exercise (grammar-verbs): [grammar-verbs](docs/specs/grammar-verbs.md)

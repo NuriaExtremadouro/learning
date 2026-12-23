@@ -55,7 +55,8 @@ Words are learned / not learned; Course entries are completed / not completed; "
 **D15. Content shape** (Accepted, 2026-12-21)
 Metadata is written in TypeScript (`content/**/*.ts`, each list ending in `satisfies <Type>[]`), and explanations in markdown (`<folder>/<id>/es.md`). Types are global, in `src/shared/types/types.d.ts` (D27; until 2026-12-22 they lived in `content/types.ts`).
 - Display order is the array order. Vocabulary groups (level + tag) are computed from `words.ts`, ordered by `tags.ts`.
-- Course: `entries.ts` (ordered, typed by `type`), `wordSets.ts` (own words, referenced by `wordSetId`), `lessons/<id>/es.md`.
+- Course: `entries.ts` (ordered, typed by `type`), `wordSets.ts` (own words, referenced by `wordSetId`), `verbSets.ts` (own verbs, referenced by `verbSetIds`, D32), `lessons/<id>/es.md`.
+- Grammar: `conjugation/bases.ts` and `conjugation/forms.ts` hold the conjugation rules (D32).
 - The UI reads content only through `src/shared/content/`. `content.test.ts` checks ids, meanings (D29), markdown files, tags and word sets.
 Why TypeScript: typos and missing fields show in the editor and fail the build.
 
@@ -134,7 +135,7 @@ Screen tests broke with every UI redesign, and tests mixed in with source files 
 
 **D29. Unique word ids and meanings** (Accepted, 2026-12-22)
 Study and Write show the meaning as the prompt, and Match shows it as a question or an answer option, so it must point to exactly one word.
-- Word ids are unique across `words.ts` and all word sets.
+- Word ids are unique across `words.ts`, all word sets and all verb sets (verb ids since D32).
 - Spanish meanings are unique within `words.ts` and within each word set. A word set may repeat a Vocabulary word, since the two never share a session.
 - Checked in `content.test.ts`.
 
@@ -156,4 +157,14 @@ A single large `CLAUDE.md` loads everything in every session. Split rules keep t
 - If the pool runs out, fewer options show (down to only the right one). Nothing is repeated.
 - Japanese questions show only the kanji (kana when there is none), to keep the exercise harder.
 - New theme tokens `error-100` / `error-600` for wrong answers; coral is the button colour, so it would read as a normal button. Right answers use the existing mint tokens.
+
+**D32. Verb conjugation: rules as content, one pure engine** (Accepted, 2026-12-23)
+The `grammar-verbs` Course exercise asks for a verb in a form and checks the answer by calculating it. Spec: `docs/specs/grammar-verbs.md`.
+- The rules are content, so new forms are added without code: `content/grammar/conjugation/bases.ts` (per verb type, the ending to replace and the text of each base; `null` = no such base) and `forms.ts` (id, Spanish label, rule). `kuru` has a separate kanji table, so 来 stays.
+- A form rule is "base + suffix" or "replace the ending" (ある -> ない, する -> できる). `rule` applies to every verb type unless `byType` overrides it; `byType: { type: null }` means the form isn't asked for that type.
+- Variants (`derived: { of, as }`): Potencial, Pasiva and Causativa make a new ichidan verb, which is then conjugated with `as`. 21 variants, no repeated rules.
+- `conjugate(verb, formId, rules)` in `src/shared/content/conjugation.ts` is pure (rules come in as an argument), and returns kana and kanji answers, or `null`.
+- The real rules are tested in `content.test.ts` (the only test allowed to read real content, D25): about 100 expected conjugations covering every type, every godan ending and the forms that don't apply. The mechanics are tested with fixture rules.
+- A session is built once at the start (`buildVerbQuestions`): every existing verb + form pair, shuffled, cut to `questionCount`. Pairs never repeat, so sessions can be shorter. Answers are trimmed and must equal the kana or kanji answer.
+- Verbs use ids `vb-N`, unique with all word ids (D29). `japaneseText` moved to `src/shared/utils/`, shared by Match and Verbs.
 

@@ -1,11 +1,12 @@
 // Read-only access to everything in `content/`. UI code imports from here, never from `content/` directly.
 import { LANG } from '../i18n'
-import { courseEntries, grammarTopics, markdownFiles, tags, vocabularyWords, wordSets } from './data'
+import { courseEntries, grammarTopics, markdownFiles, tags, verbBases, verbForms, verbSets, vocabularyWords, wordSets } from './data'
 
 /** Easiest first. Used to order levels in every list. */
 export const LEVELS: readonly Level[] = ['N5', 'N4', 'N3', 'N2', 'N1']
 
-export { courseEntries, grammarTopics, tags, vocabularyWords, wordSets }
+export { courseEntries, grammarTopics, tags, verbBases, verbForms, verbSets, vocabularyWords, wordSets }
+export { conjugate } from './conjugation'
 
 type MarkdownFolder = 'grammar/topics' | 'course/lessons'
 
@@ -73,4 +74,15 @@ export function getCourseEntry(id: string): CourseEntry | undefined {
 
 export function getWordSet(id: string): WordSet | undefined {
   return wordSets.find((set) => set.id === id)
+}
+
+// Verbs (grammar-verbs)
+
+export function getVerbSet(id: string): VerbSet | undefined {
+  return verbSets.find((set) => set.id === id)
+}
+
+/** Bases and forms, as `conjugate` needs them. */
+export function getVerbRules(): VerbRules {
+  return { bases: verbBases, forms: verbForms }
 }

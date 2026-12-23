@@ -20,7 +20,14 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Course entry state | Learning state of a course entry (completed/not completed) |  |
 | Grammar topic | One item of the Grammar section: a title and a markdown explanation. A reference, with no state | lesson, rule, article |
 | Course entry | One item of the Course list; has a type | part, topic, item |
-| Entry type | `grammar-lesson` (renders markdown), `vocabulary-study`, `vocabulary-write`, `vocabulary-match`; later `grammar-practice` | `grammar-study` |
+| Entry type | `grammar-lesson` (renders markdown), `vocabulary-study`, `vocabulary-write`, `vocabulary-match`, `grammar-verbs`; later `grammar-practice` | `grammar-study` |
+| Verb | A word of a verb set, with a verb type | |
+| Verb type | `ichidan`, `godan`, or the irregular `suru`, `kuru`, `iku`, `aru`, `irassharu`, `kudasaru`. Always written in the content, never guessed | verb group, class |
+| Verb set | Small hand-picked list of verbs used by `grammar-verbs` Course entries | verb list |
+| Form | Anything a verb can be asked in: a base, a conjugated form or a variant | tense |
+| Base | One of the 7 building blocks of a verb: base 1, 2, 3, 4, 5, te, ta | stem |
+| Conjugated form | A base plus a suffix (Presente negativo = base 1 + ない) | |
+| Variant | A form of a derived verb (Potencial negativo = Potencial, then Presente negativo) | |
 
 ## Spanish UI labels (proposed, edit freely)
 
@@ -36,6 +43,11 @@ All naming decisions below are made. "Agreed terms" is the quick reference and t
 | Match prompt | Elige la traducción correcta: |
 | Correct / Wrong (Match result) | ¡Correcto! / ¡Fallaste! |
 | Course type: write / match | Escribir vocabulario / Relacionar traducciones |
+| Course type: verbs | Conjugar verbos |
+| Verbs prompt | Usando kanji o kana, escribe {verb} ({meaning}) en {form}: |
+| Check (verbs) | Comprobar |
+| Next verb | Siguiente verbo |
+| Your answer / Empty answer | Tu respuesta fue: / ¡No respondiste nada! |
 | Flip | Girar tarjeta |
 | Learned / Needs study (card) | Aprendida / Necesito estudiarla |
 | Learned / Not learned (word state) | Aprendida / No aprendida |
@@ -125,3 +137,10 @@ Seen: "Next word", "Next", "Draw next", "Skip", "Finish", "Complete", "back".
 "Practice" was too generic once a second vocabulary exercise existed.
 - The drawing session is **Write mode** (`vocabulary-write`, buttons "Write all" / "Write unlearned"). The multiple-choice session is **Match mode** (`vocabulary-match`). "Practice" stays reserved for future grammar exercises (`grammar-practice`).
 - **Decision:** rename (spec: `docs/specs/vocabulary-match.md`, D31). Older items above keep the old names as history.
+
+### 13. Verb conjugation terms (V2)
+The conjugation exercise needed names for its parts. Japanese doesn't really have tenses.
+- **Form** is the umbrella term; **base** (the 7 building blocks), **conjugated form** and **variant** are kinds of form. Form labels are Spanish content ("Presente negativo", "Potencial pasado cortés").
+- The entry type is `grammar-verbs`, following the `<area>-<mode>` pattern. `grammar-practice` stays reserved for future grammar-topic exercises.
+- **Decision:** as above (spec: `docs/specs/grammar-verbs.md`, D32).
+

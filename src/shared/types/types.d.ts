@@ -62,8 +62,71 @@ type CourseEntry =
   | (CourseEntryBase & { type: 'vocabulary-study'; wordSetId: string })
   | (CourseEntryBase & { type: 'vocabulary-write'; wordSetId: string })
   | (CourseEntryBase & { type: 'vocabulary-match'; wordSetId: string })
+  /** Asks `questionCount` verb + form pairs, picked from the verbs of `verbSetIds` and the `forms` (form ids). */
+  | (CourseEntryBase & { type: 'grammar-verbs'; verbSetIds: string[]; forms: string[]; questionCount: number })
 
 type CourseEntryType = CourseEntry['type']
+
+// Verbs (grammar-verbs, D32). Rules live in `content/grammar/conjugation/`.
+
+type VerbType = 'ichidan' | 'godan' | 'suru' | 'kuru' | 'iku' | 'aru' | 'irassharu' | 'kudasaru'
+
+type VerbBaseId = '1' | '2' | '3' | '4' | '5' | 'te' | 'ta'
+
+/** A verb of a verb set. The type decides which rules apply, so it is never guessed. */
+type Verb = Word & { type: VerbType }
+
+/** A small hand-picked list of verbs used by `grammar-verbs` Course entries. */
+type VerbSet = {
+  id: string
+  verbs: Verb[]
+}
+
+/** Replaces `ending` (the end of the dictionary form) with each base. `null`: the base doesn't exist. */
+type VerbEnding = {
+  ending: string
+  bases: Record<VerbBaseId, string | null>
+}
+
+/** Endings of one verb type. `kanji` only when the kanji form changes differently from the kana (来る). */
+type VerbTypeBases = {
+  kana: VerbEnding[]
+  kanji?: VerbEnding[]
+}
+
+type VerbBases = Record<VerbType, VerbTypeBases>
+
+/** A base plus a suffix, or a replaced ending (ある -> ない, する -> できる). */
+type VerbFormRule = { base: VerbBaseId; suffix?: string } | { replaceEnding: string; with: string }
+
+/**
+ * Anything the user can be asked for: a base, a conjugated form or a variant.
+ * - `rule`: the same for every verb type, unless `byType` says otherwise.
+ * - `byType`: a rule per verb type. `null` means the form doesn't apply to that type (never asked).
+ * - `derived`: a variant. Conjugates `of` (giving an ichidan verb, e.g. 書ける), then applies `as` to it.
+ */
+type VerbForm = {
+  id: string
+  label: LocalizedText
+  rule?: VerbFormRule
+  byType?: Partial<Record<VerbType, VerbFormRule | null>>
+  derived?: { of: string; as: string }
+}
+
+/** Everything `conjugate` needs. */
+type VerbRules = {
+  bases: VerbBases
+  forms: VerbForm[]
+}
+
+/** A calculated answer. `kanji` only when the verb has kanji. */
+type VerbAnswer = { kana: string; kanji?: string }
+
+type VerbQuestion = {
+  verb: Verb
+  form: VerbForm
+  answer: VerbAnswer
+}
 
 /** A Vocabulary group: words sharing a level and a tag. */
 type VocabularyGroup = {

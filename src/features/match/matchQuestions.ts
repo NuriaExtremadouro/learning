@@ -4,11 +4,6 @@ import { shuffle } from '../../shared/utils/shuffle'
 /** Most options a question shows: the correct one and up to three wrong ones. */
 export const OPTION_COUNT = 4
 
-/** What a word looks like in Japanese: kanji if it has them, otherwise kana. */
-export function japaneseText(word: Word): string {
-  return word.kanji || word.kana
-}
-
 function sharesJapanese(a: Word, b: Word): boolean {
   return a.kana === b.kana || (!!a.kanji && a.kanji === b.kanji)
 }
